@@ -561,11 +561,13 @@ function simulateNeighbors(){
 }
 
 /* ============ רקע לוויין (אופציונלי, רק כשיש רשת) ============ */
-const satOn=()=>!!A.vector&&!S.persist.satOff&&S.persist.online;
+let satFailed=false; // נקבע כשכל האריחים נכשלו – חוזרים למפת רחובות רגילה כדי שהמפה לא ״תיעלם״
+const satOn=()=>!!A.vector&&!S.persist.satOff&&S.persist.online&&!satFailed;
 // אם כל אריחי התצ״א נכשלו בטעינה – מודיעים למשתמש במקום להשאיר מפה ״ריקה״ בלי הסבר
 function watchTiles(svg){
   const imgs=[...svg.querySelectorAll("image")];if(!imgs.length)return;let bad=0,done=0;
-  const fin=()=>{if(++done===imgs.length&&bad===imgs.length)toast("לא ניתן לטעון תצלום אוויר (אין גישה לשרת התמונות) – מוצגת מפת רחובות בלבד")};
+  const fin=()=>{if(++done===imgs.length&&bad>=imgs.length*.5){satFailed=true;renderHeader();renderMap();
+    toast("לא ניתן לטעון תצלום אוויר (ייתכן שהדפדפן או הרשת חוסמים את שרת התמונות) – מוצגת מפת רחובות. לחצו על כפתור התצ״א כדי לנסות שוב")}};
   imgs.forEach(i=>{i.addEventListener("load",fin,{once:true});i.addEventListener("error",()=>{bad++;fin()},{once:true})});
 }
 function satTiles(){
@@ -595,7 +597,7 @@ function renderHeader(){
   $("#sub").textContent=A.sub;
   $("#areaSel").value=A.id;
   const sb=$("#satBtn");sb.style.display=A.vector?"":"none";sb.setAttribute("aria-pressed",String(satOn()));
-  sb.innerHTML=`${ic("🛰")} תצ״א: ${!S.persist.online?"לא זמין (מנותק)":satOn()?"מופעל":"כבוי"}`;
+  sb.innerHTML=`${ic("🛰")} תצ״א: ${!S.persist.online?"לא זמין (מנותק)":satFailed?"לא נטען – נסו שוב":satOn()?"מופעל":"כבוי"}`;
   $("#attr").textContent=A.vector?"מפה: © OpenStreetMap contributors (ODbL)"+(satOn()?" · תצלום: © Esri, Maxar, Earthstar Geographics":"")+" · כל נתוני האיום מדומים":"";
   updTimer();
 }
@@ -622,7 +624,7 @@ function renderMap(){
       h+=`<polyline points="${pts(r.p)}" fill="none" stroke="${minor?"var(--street)":"var(--main)"}" stroke-opacity="${sat?.55:1}" stroke-width="${rc[1]*2}" stroke-linecap="round" stroke-linejoin="round"/>`}
     const hot=new Set(S.routes.flatMap(r=>r.breached||[]));
     D.buildings.forEach((p,i)=>{const j=hot.has(i+1);
-      h+=`<polygon points="${pts(p)}" fill="${j?"var(--jump)":sat?"none":"var(--building)"}" stroke="${j?"#ffcf8a":sat?"#ffffff55":"#3a4554"}" stroke-width="${j?1.5:.6}"/>`});
+      h+=`<polygon points="${pts(p)}" fill="${j?"var(--jump)":"var(--building)"}" fill-opacity="${j?1:sat?.2:1}" stroke="${j?"#ffcf8a":sat?"#ffffff55":"#3a4554"}" stroke-width="${j?1.5:.6}"/>`});
   }else{
     for(let y=0;y<H;y++)for(let x=0;x<W;x++){
       const ch=MAP[y][x];const f={"#":"var(--building)","=":"var(--main)",".":"var(--street)","c":"var(--court)","J":"var(--jump)"}[ch];
@@ -898,9 +900,13 @@ svgEl().addEventListener("keydown",e=>{
 window.addEventListener("online",()=>setOnline(true));
 window.addEventListener("offline",()=>setOnline(false));
 setInterval(()=>{if(S.stage==="approved")updTimer()},1000);
-$("#areaSel").innerHTML=Object.values(AREAS).map(a=>`<option value="${a.id}">${a.name}</option>`).join("");
+$("#areaSel").innerHTML=Object.values(AREAS).map(a=>`<option value="${a.id}">${a.name}</option>`).join("")
+  +(AREAS.khan?"":`<option disabled>חאן יונס – מפה אמיתית (לא נטענה)</option>`);
+// אם קובץ המפה האמיתית לא נטען (למשל index.html נפתח בלי תיקיית data לצידו) – מסבירים במקום להיעלם בשקט
+if(!AREAS.khan)setTimeout(()=>toast("מפת חאן יונס לא נטענה: חסר הקובץ data/khan-younis.js לצד index.html. פתחו את האתר המלא: bvidomlanski-crypto.github.io/TIES"),600);
 $("#satBtn").onclick=()=>{
   if(!S.persist.online){toast("תצ״א אינו זמין במצב מנותק – חבר את התקשורת (כפתור ״מנותק״ למעלה)");return}
+  if(satFailed){satFailed=false;renderMap._sat=false;S.persist.satOff=false;save();renderHeader();renderMap();say("מנסה לטעון תצלום אוויר שוב");return}
   S.persist.satOff=!S.persist.satOff;save();renderHeader();renderMap();say(satOn()?"תצלום אוויר מופעל":"תצלום אוויר כבוי");
 };
 applyView();
