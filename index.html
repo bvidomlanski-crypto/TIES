@@ -255,7 +255,8 @@ const KHAN_THREATS=[
 ];
 const KHAN_LIVE={id:"KN1",type:"drone",pos:[627,347],sev:3,prob:.5,live:true,sources:[{k:"HUMINT",age:0,q:.85}],
   reasons:[["anomaly","דיווח חי מכוח שכן: רחפן מרחף מעל הסמטאות"],["pattern","שימוש ברחפני תקיפה בגזרה בשבוע האחרון"],["terrain","סמטאות וחצרות פתוחות למעלה – אין כיסוי עילי"]]};
-const STREET_HE={"Jamal Abd al-Nasser":"רח׳ ג׳מאל עבד א-נאצר","Sharia Al-Seka":"רח׳ א-סכה","Sharia Al-Bahr":"רח׳ אל-בחר","Al Sonya St.":"רח׳ א-סוניה","Sharia Al-Quds":"רח׳ אל-קודס","Jalal St.":"רח׳ ג׳לאל"};
+const STREET_HE={"Jamal Abd al-Nasser":"רח׳ ג׳מאל עבד א-נאצר","Sharia Al-Seka":"רח׳ א-סכה","Sharia Al-Bahr":"רח׳ אל-בחר","Al Sonya St.":"רח׳ א-סוניה","Sharia Al-Quds":"רח׳ אל-קודס","Jalal St.":"רח׳ ג׳לאל",
+  "Al Sonya Sq.":"כיכר א-סוניה","Abo Hmeid RoundAbout":"כיכר אבו חמיד","Shurrab":"רח׳ שוראב","AlSeqaly":"רח׳ א-סקאלי","El Aga":"רח׳ אל-אע׳א"};
 
 /* ============ בניית מרחבים ============ */
 const AREAS={};
@@ -270,7 +271,7 @@ function segDist(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy;let t=
 const ROAD_CLS={trunk:["=",8],primary:["=",8],secondary:["=",7],tertiary:["=",6],residential:[".",4],unclassified:[".",4],living_street:[".",4],service:[".",3.5],pedestrian:[".",3],footway:[".",2.5],path:[".",2.5],steps:[".",2.5],track:[".",3]};
 function rasterize(D,cell){
   const W=Math.ceil(D.w/cell),H=Math.ceil(D.h/cell);
-  const g=new Array(W*H).fill("c"),bid=new Int32Array(W*H);
+  const g=new Array(W*H).fill("c"),bid=new Int32Array(W*H),rn=new Int16Array(W*H),names=[""]; // rn = שם הרחוב בכל תא (לתיאור המילולי)
   D.buildings.forEach((p,bi)=>{
     let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<p.length;i+=2){x0=Math.min(x0,p[i]);x1=Math.max(x1,p[i]);y0=Math.min(y0,p[i+1]);y1=Math.max(y1,p[i+1])}
     for(let cy=Math.max(0,Math.floor(y0/cell));cy<=Math.min(H-1,Math.floor(y1/cell));cy++)
@@ -279,17 +280,18 @@ function rasterize(D,cell){
   });
   for(const r of D.roads){
     const rc=ROAD_CLS[r.c];if(!rc)continue;const ch=rc[0],hw=Math.max(rc[1],cell*.75);const p=r.p;
+    let ni=0;if(r.n){ni=names.indexOf(r.n);if(ni<0){names.push(r.n);ni=names.length-1}}
     for(let i=0;i+3<p.length;i+=2){
       const ax=p[i],ay=p[i+1],bx=p[i+2],by=p[i+3];
       for(let cy=Math.max(0,Math.floor((Math.min(ay,by)-hw)/cell));cy<=Math.min(H-1,Math.floor((Math.max(ay,by)+hw)/cell));cy++)
         for(let cx=Math.max(0,Math.floor((Math.min(ax,bx)-hw)/cell));cx<=Math.min(W-1,Math.floor((Math.max(ax,bx)+hw)/cell));cx++){
           const k=cy*W+cx;if(g[k]==="="&&ch===".")continue;
-          if(segDist((cx+.5)*cell,(cy+.5)*cell,ax,ay,bx,by)<=hw){g[k]=ch;bid[k]=0}
+          if(segDist((cx+.5)*cell,(cy+.5)*cell,ax,ay,bx,by)<=hw){g[k]=ch;bid[k]=0;if(ni&&(!rn[k]||ch==="="))rn[k]=ni}
         }
     }
   }
   const map=[];for(let y=0;y<H;y++)map.push(g.slice(y*W,y*W+W).join(""));
-  return {map,bid};
+  return {map,bid,rn,names};
 }
 function streetLabels(D){ // תווית לכל רחוב בעל שם – על המקטע הארוך ביותר שבתוך התיחום
   const best={},m=30,inside=(x,y)=>x>m&&y>m&&x<D.w-m&&y<D.h-m;
@@ -298,13 +300,13 @@ function streetLabels(D){ // תווית לכל רחוב בעל שם – על ה�
       const L=Math.hypot(bx-ax,by-ay);if(!best[r.n]||L>best[r.n].L)best[r.n]={L,ax,ay,bx,by}}}
   return Object.entries(best).filter(([,v])=>v.L>40).map(([n,v])=>{
     let ang=Math.atan2(v.by-v.ay,v.bx-v.ax)*180/Math.PI;if(ang>90)ang-=180;if(ang<-90)ang+=180;
-    return {x:(v.ax+v.bx)/2,y:(v.ay+v.by)/2,t:STREET_HE[n]||n,s:10,rot:ang};
+    return {x:(v.ax+v.bx)/2,y:(v.ay+v.by)/2,t:STREET_HE[n]||n,lang:STREET_HE[n]?null:"en",s:10,rot:ang};
   });
 }
 if(window.TIES_AREAS&&window.TIES_AREAS.khanYounis){
   const D=window.TIES_AREAS.khanYounis,cell=5,R=rasterize(D,cell);
   AREAS.khan={id:"khan",name:"חאן יונס – מרכז העיר (מפה אמיתית)",sub:"מרחב אמת: חאן יונס (OSM) · נתוני איום מדומים",
-    cell,map:R.map,bid:R.bid,breach:true,vector:D,bbox:D.bbox,
+    cell,map:R.map,bid:R.bid,rn:R.rn,rnames:R.names,breach:true,vector:D,bbox:D.bbox,
     ter:{"=":{pass:true,spm:.4,exposed:1,name:"ציר ראשי"},"c":{pass:true,spm:.75,exposed:.3,name:"חצרות / שטח פתוח"}},
     origin:[60,50],dest:[176,90],oName:"אלפא",dName:"בראבו",threats:KHAN_THREATS,live:KHAN_LIVE,labels:streetLabels(D),
     mission:"המשימה: תנועה רגלית ממוצא ליעד במרכז חאן יונס. שכבת המפה אמיתית (OpenStreetMap); כל נתוני האיום מדומים."};
@@ -617,7 +619,7 @@ function renderMap(){
       h+=`<rect x="${x*CELL}" y="${y*CELL}" width="${CELL}" height="${CELL}" fill="${f}" stroke="${ch==="#"?"var(--bstroke)":"none"}"/>`;
     }
   }
-  for(const l of A.labels)h+=`<text x="${l.x}" y="${l.y}" fill="${l.c||"#e6edf3"}" font-size="${l.s*u}" text-anchor="middle" opacity=".75" ${l.rot!=null?`transform="rotate(${l.rot.toFixed(1)} ${l.x} ${l.y})"`:""} style="paint-order:stroke" stroke="#0b0f14" stroke-width="${2*u}">${l.t}</text>`;
+  for(const l of A.labels)h+=`<text ${l.lang?`lang="${l.lang}"`:""} x="${l.x}" y="${l.y}" fill="${l.c||"#e6edf3"}" font-size="${l.s*u}" text-anchor="middle" opacity=".75" ${l.rot!=null?`transform="rotate(${l.rot.toFixed(1)} ${l.x} ${l.y})"`:""} style="paint-order:stroke" stroke="#0b0f14" stroke-width="${2*u}">${l.t}</text>`;
   h+=`<g opacity=".8"><line x1="${20*u}" y1="${VH-15*u}" x2="${20*u+100}" y2="${VH-15*u}" stroke="#e6edf3" stroke-width="${2*u}"/><text x="${20*u+50}" y="${VH-20*u}" fill="#e6edf3" font-size="${10*u}" text-anchor="middle">100 מ׳</text></g>`;
   h+=`<text x="${VW-20*u}" y="${22*u}" fill="#e6edf3" font-size="${12*u}" text-anchor="middle">▲ צ</text>`;
   // צירים
@@ -650,7 +652,7 @@ function renderMap(){
     if(shown&&T.kind!=="point")h+=`<circle cx="${x}" cy="${y}" r="${T.rm}" fill="${T.kind==="area"?"#a371f7":"#f85149"}" opacity="${S.focus===t.id?.16:.06}"/>`;
     if(it&&(it.cover||it.eng))h+=`<circle cx="${x}" cy="${y}" r="${13*u}" fill="none" stroke="var(--ok)" stroke-width="${2.5*u}" ${it.eng?`stroke-dasharray="${3*u} ${2*u}"`:""}/>`;
     const lab=`${T.name}${shown?`, סבירות ${pct(prob(t))}, אמינות ${confInfo(t,conf(t)).lv}${it&&it.cover?", מכוסה בחיפוי":""}`:", סוננה"}`;
-    h+=`<g class="thm" data-id="${t.id}" role="button" tabindex="${shown?0:-1}" aria-label="${lab}" style="cursor:pointer" opacity="${shown?1:.35}"><circle cx="${x}" cy="${y}" r="${10*u}" fill="${shown?"#0b0f14":"#333"}" stroke="${S.focus===t.id?"#fff":t.live?"#a371f7":"#f85149"}" stroke-width="${(S.focus===t.id?2.5:1.5)*u}"/><text x="${x}" y="${y+4*u}" font-size="${11*u}" text-anchor="middle">${T.icon}</text></g>`;
+    h+=`<g class="thm" data-id="${t.id}" role="button" tabindex="${shown?0:-1}" aria-label="${lab}" style="cursor:pointer" opacity="${shown?1:.35}"><circle cx="${x}" cy="${y}" r="${11.5*u}" fill="none" stroke="#e6edf3" stroke-width="${1.2*u}"/><circle cx="${x}" cy="${y}" r="${10*u}" fill="${shown?"#0b0f14":"#333"}" stroke="${S.focus===t.id?"#fff":t.live?"#a371f7":"#f85149"}" stroke-width="${(S.focus===t.id?2.5:1.5)*u}"/><text x="${x}" y="${y+4*u}" font-size="${11*u}" text-anchor="middle">${T.icon}</text></g>`;
   }
   // מוצא / יעד
   const o=S.origin,d=S.dest,isDef=key(o)===key(A.origin)&&key(d)===key(A.dest);
@@ -687,7 +689,7 @@ function threatHTML(it){
 function resourcesHTML(){
   return `<div class="box"><h2>משאבים זמינים</h2>
     <div class="row" style="justify-content:space-between"><span id="rifLbl">קנים פנויים לחיפוי</span>
-      <div class="stepper" role="group" aria-labelledby="rifLbl"><button data-act="rif-" aria-label="הפחת קנה">−</button><b aria-live="polite" aria-label="${S.rifles} קנים">${S.rifles}</b><button data-act="rif+" aria-label="הוסף קנה">+</button></div></div>
+      <div class="stepper" role="group" aria-labelledby="rifLbl"><button data-act="rif-" aria-label="הפחת קנה">−</button><b>${S.rifles}<span class="sr-only"> קנים</span></b><button data-act="rif+" aria-label="הוסף קנה">+</button></div></div>
     <label class="row" style="margin-top:8px"><input type="checkbox" id="eng" ${S.eng?"checked":""} style="width:20px;height:20px"> צוות הנדסה זמין לזיכוי מקדים (+4 דק׳)</label></div>`;
 }
 function matrixHTML(){
@@ -713,6 +715,13 @@ function routeCardHTML(R,withBtn){
     ${withBtn?`<button class="${R.id===S.rec?"primary":""}" data-act="choose" data-id="${R.id}" style="width:100%;margin-top:8px">בחר ציר ${R.letter} ויציאה לתנועה</button>`:""}
   </div>`;
 }
+// שמות הרחובות לאורך קטע (לפי סדר ההופעה); שם שאין לו תרגום מסומן lang="en" כדי שקורא המסך יבטא אותו נכון
+function streetsOf(cells){
+  if(!A.rn)return "";const seen=[];
+  for(const c of cells){const i=A.rn[c[1]*W+c[0]];if(i&&!seen.includes(i))seen.push(i)}
+  if(!seen.length)return "";
+  return " ("+seen.slice(0,4).map(i=>{const n=A.rnames[i];return STREET_HE[n]||`<span lang="en">${n}</span>`}).join(" ← ")+")";
+}
 // חלופה טקסטואלית למפה: הציר מחולק למקטעים לפי סוג שטח, עם האיומים בכל מקטע
 function routeDesc(R){
   const p=R.path,runs=[];
@@ -720,7 +729,7 @@ function routeDesc(R){
   const m=[]; // מיזוג קטעים קצרים (פחות מ-25 מ׳) לקטע הקודם, כדי שהתיאור יהיה קריא
   for(const r of runs){const l=m[m.length-1];if(l&&((r.e-r.s+1)*CELL<25||l.n===r.n))l.e=r.e;else m.push({...r})}
   return m.map(r=>{const cells=p.slice(r.s,r.e+1),th=[...new Set(R.items.filter(it=>exposure(it.th,cells)>0).map(it=>TYPES[it.th.type].name))];
-    return `<li>${r.s*CELL}–${r.e*CELL} מ׳: ${r.n}${th.length?` · איומים: ${th.join(", ")}`:""}</li>`}).join("")
+    return `<li>${r.s*CELL}–${r.e*CELL} מ׳: ${r.n}${streetsOf(cells)}${th.length?` · איומים: ${th.join(", ")}`:""}</li>`}).join("")
     +`<li>הגעה ליעד · סה״כ ${R.dist} מ׳, כ-${mins(R.time)}.</li>`;
 }
 function missionHTML(){
@@ -788,10 +797,15 @@ function debriefHTML(){
 let lastView=null;
 function renderPanel(){
   document.querySelectorAll(".tabs button").forEach(b=>{const on=b.dataset.tab===S.tab;b.classList.toggle("act",on);b.setAttribute("aria-pressed",String(on))});
-  const p=$("#panel");p.innerHTML=S.tab==="mission"?missionHTML():debriefHTML();
+  const p=$("#panel");
+  // שמירת הפוקוס: אם פקד בלוח היה בפוקוס, נחזיר אליו אחרי הרינדור (אחרת הפוקוס נופל לראש העמוד)
+  const ae=document.activeElement;let sel=null;
+  if(ae&&p.contains(ae)){if(ae.id)sel="#"+ae.id;else if(ae.dataset.act)sel=`[data-act="${ae.dataset.act}"]`+(ae.dataset.id?`[data-id="${ae.dataset.id}"]`:"")+(ae.dataset.st?`[data-st="${ae.dataset.st}"]`:"")}
+  p.innerHTML=S.tab==="mission"?missionHTML():debriefHTML();
   // כשהשלב משתנה – הפוקוס עובר לכותרת הלוח, כדי שקורא מסך ומשתמש מקלדת ימשיכו בזרימה
   const view=S.tab+":"+S.stage;
   if(lastView!==null&&view!==lastView&&!S.tapMode){const h=p.querySelector("h2");if(h){h.tabIndex=-1;h.focus({preventScroll:false})}}
+  else if(sel){const el=p.querySelector(sel);if(el)el.focus({preventScroll:true})}
   lastView=view;
 }
 function render(){renderHeader();renderMap();renderPanel()}
@@ -807,7 +821,8 @@ document.addEventListener("click",e=>{
   else if(a==="plan"){S.tapMode=null;planRoutes()}
   else if(a==="approve"){S.stage="approved";S.tStart=Date.now();render();toast("הצירים אושרו ע״י קמ״ן והופצו למכשיר הקצה")}
   else if(a==="back"){S.stage="plan";S.routes=[];S.ingested=false;S.threats=clone(A.threats);render()}
-  else if(a==="rif-"||a==="rif+"){S.rifles=Math.max(0,Math.min(8,S.rifles+(a==="rif+"?1:-1)));evaluate();render()}
+  else if(a==="rif-"||a==="rif+"){S.rifles=Math.max(0,Math.min(8,S.rifles+(a==="rif+"?1:-1)));evaluate();render();
+    say(`${S.rifles} קנים פנויים${S.routes.length?` · ההמלצה: ציר ${LET[S.rec]}`:""}`)}
   else if(a==="eng-on"){S.eng=true;evaluate();render();toast("זיכוי הנדסי הוחל – ההמלצה חושבה מחדש")}
   else if(a==="choose"){S.selected=b.dataset.id;S.decisionMs=Date.now()-S.tStart;S.segs=buildSegs(route(S.selected).path);S.segIdx=0;S.stage="moving";render();
     toast(`נבחר ציר ${LET[S.selected]}${S.selected===S.rec?" (בהתאם להמלצה)":" (בניגוד להמלצה – נרשם)"}`)}
