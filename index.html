@@ -11,45 +11,45 @@
   --building:#252d38;--bstroke:#1c232c;--street:#46505f;--main:#5a6476;--court:#33402f;--jump:#7a5522;--open:#2a3128;
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:"Segoe UI",Arial,"Noto Sans Hebrew",sans-serif;font-size:15px}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:"Segoe UI",Arial,"Noto Sans Hebrew",sans-serif;font-size:1rem}
 button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:10px 14px;min-height:44px}
 button:hover{border-color:#3b4a5c}
-button.primary{background:#1f6feb;border-color:#1f6feb;font-weight:600}
+button.primary{background:#1158c7;border-color:#1158c7;color:#fff;font-weight:600} /* ניגודיות ≥ 4.5:1 */
 button.ghost{background:transparent}
 button:disabled{opacity:.45;cursor:not-allowed}
 header{display:flex;align-items:center;gap:12px;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
 .brand{display:flex;align-items:baseline;gap:10px}
-.brand b{font-size:22px;letter-spacing:2px;color:var(--accent)}
-.brand span{color:var(--muted);font-size:13px}
+.brand span{color:var(--muted);font-size:0.867rem}
 .hdr-sp{flex:1}
-#areaSel{min-height:36px;padding:4px 10px;font-size:13px}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);font-size:13px;min-height:32px}
+#areaSel{min-height:36px;padding:4px 10px;font-size:0.867rem}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);font-size:0.867rem;min-height:32px}
 .pill.on{color:var(--ok);border-color:#2a5a33}.pill.off{color:var(--bad);border-color:#6b2b2b}
 .steps{display:flex;gap:4px;padding:8px 14px;border-bottom:1px solid var(--line);overflow-x:auto;background:var(--panel)}
-.step{flex:1;min-width:110px;font-size:12px;padding:6px 8px;border-radius:8px;color:var(--muted);border:1px solid transparent;white-space:nowrap;text-align:center}
+.steps li{flex:1;display:flex}
+.step{flex:1;min-width:110px;font-size:0.8rem;padding:6px 8px;border-radius:8px;color:var(--muted);border:1px solid transparent;white-space:nowrap;text-align:center}
 .step.done{color:var(--ok)}.step.act{color:var(--text);border-color:var(--accent);background:#10263a}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 440px;height:calc(100% - 112px)}
 .mapwrap{position:relative;padding:12px;overflow:auto}
 svg#map{width:100%;height:auto;max-height:100%;display:block;background:#0f141a;border-radius:12px;border:1px solid var(--line);touch-action:manipulation}
-.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:0.8rem;color:var(--muted);margin-top:8px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:middle;margin-left:4px}
-.attr{font-size:11px;color:var(--muted);margin-top:4px}
+.attr{font-size:0.733rem;color:var(--muted);margin-top:4px}
 aside{border-right:1px solid var(--line);background:var(--panel);overflow-y:auto;padding:12px}
 .tabs{display:flex;gap:6px;margin-bottom:12px}
 .tabs button{flex:1}
 .tabs button.act{border-color:var(--accent);background:#10263a}
 .box{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
-.box h3{margin:0 0 8px;font-size:15px}
+.box h2{margin:0 0 8px;font-size:1rem}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.muted{color:var(--muted);font-size:13px}
+.muted{color:var(--muted);font-size:0.867rem}
 .stepper{display:flex;align-items:center;gap:6px}
 .stepper button{min-width:44px;padding:6px}
-.stepper b{min-width:28px;text-align:center;font-size:18px}
-table.mx{width:100%;border-collapse:collapse;font-size:13px}
+.stepper b{min-width:28px;text-align:center;font-size:1.2rem}
+table.mx{width:100%;border-collapse:collapse;font-size:0.867rem}
 table.mx th,table.mx td{border-bottom:1px solid var(--line);padding:7px 5px;text-align:right;vertical-align:top}
 table.mx th{color:var(--muted);font-weight:500;width:28%}
 table.mx thead td{font-weight:700}
-.lv{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700}
+.lv{display:inline-block;padding:2px 8px;border-radius:999px;font-size:0.8rem;font-weight:700}
 .lv.ok{background:#173a22;color:#56d364}.lv.warn{background:#3d3112;color:#e3b341}.lv.bad{background:#47191a;color:#ff7b72}
 .rec{border-color:#2a5a33;background:#11241a}
 .rec p{margin:6px 0;line-height:1.5}
@@ -62,29 +62,48 @@ table.mx thead td{font-weight:700}
 .th{border-top:1px solid var(--line);padding:10px 0}
 .th.focus{background:#10263a;margin:0 -8px;padding:10px 8px;border-radius:8px}
 .th-h{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.th-h .ic{font-size:18px}
-.th-h .contrib{margin-inline-start:auto;font-size:12px;color:var(--muted)}
-.meter{display:flex;align-items:center;gap:6px;font-size:12px;margin-top:6px}
+.th-h .ic{font-size:1.2rem}
+.th-h .contrib{margin-inline-start:auto;font-size:0.8rem;color:var(--muted)}
+.meter{display:flex;align-items:center;gap:6px;font-size:0.8rem;margin-top:6px}
 .meter .bar{flex:0 0 90px;height:7px;background:#0b0f14;border-radius:4px;overflow:hidden}
 .meter .bar i{display:block;height:100%}
-.why{margin:8px 0 0;padding:0;list-style:none;font-size:13px;line-height:1.45}
+.why{margin:8px 0 0;padding:0;list-style:none;font-size:0.867rem;line-height:1.45}
 .why li{margin:4px 0;padding-inline-start:22px;position:relative}
 .why li span{position:absolute;inset-inline-start:0}
-.mit{font-size:12px;margin-top:6px;padding:4px 8px;border-radius:6px;display:inline-block}
+.mit{font-size:0.8rem;margin-top:6px;padding:4px 8px;border-radius:6px;display:inline-block}
 .mit.ok{background:#173a22;color:#56d364}.mit.bad{background:#47191a;color:#ff7b72}.mit.info{background:#10263a;color:#79c0ff}
 .fb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.fb button{min-height:64px;font-size:16px;font-weight:600}
+.fb button{min-height:64px;font-size:1.067rem;font-weight:600}
 .fb .c1{background:#173a22;border-color:#2a5a33}.fb .c2{background:#47191a;border-color:#6b2b2b}
 .fb .c3{background:#10263a;border-color:#1f4a70}.fb .c4{background:#3d3112;border-color:#6b5a1e}
-.chip{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#0b0f14;border:1px solid var(--line);margin:2px}
-.seglist div{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:1px dashed var(--line)}
-table.db{width:100%;border-collapse:collapse;font-size:13px}
+.chip{display:inline-block;font-size:0.8rem;padding:2px 8px;border-radius:999px;background:#0b0f14;border:1px solid var(--line);margin:2px}
+.seglist div{display:flex;justify-content:space-between;font-size:0.867rem;padding:4px 0;border-bottom:1px dashed var(--line)}
+table.db{width:100%;border-collapse:collapse;font-size:0.867rem}
 table.db td,table.db th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}
 .up{color:var(--bad)}.down{color:var(--ok)}
-pre{white-space:pre-wrap;word-break:break-all;background:#0b0f14;padding:8px;border-radius:8px;font-size:11px;direction:ltr;text-align:left;max-height:140px;overflow:auto}
-#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1f2b38;border:1px solid var(--accent);padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9;max-width:90vw;text-align:center}
+pre{white-space:pre-wrap;word-break:break-all;background:#0b0f14;padding:8px;border-radius:8px;font-size:0.733rem;direction:ltr;text-align:left;max-height:140px;overflow:auto}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1f2b38;border:1px solid var(--accent);padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .25s;pointer-events:none;}
+#toast.show{pointer-events:auto}
+#toast{z-index:9;max-width:90vw;text-align:center}
 #toast.show{opacity:1}
 .tapmode{outline:2px dashed var(--accent);outline-offset:-2px}
+/* ---- נגישות ---- */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;inset-inline-start:8px;top:-80px;z-index:20;background:#ffd33d;color:#000;padding:10px 16px;border-radius:8px;font-weight:700}
+.skip:focus{top:8px}
+:focus-visible{outline:3px solid #ffd33d;outline-offset:2px}
+svg#map:focus-visible{outline-offset:-3px}
+.thm:focus{outline:none}
+.thm:focus-visible circle:first-child{stroke:#ffd33d;stroke-width:3}
+.brand h1{margin:0;font-size:1.47rem;letter-spacing:2px;color:var(--accent)}
+a.pill{color:var(--text);text-decoration:none}
+details.desc{margin-top:8px;font-size:.87rem}
+details.desc summary{cursor:pointer;min-height:32px;display:flex;align-items:center;color:#79c0ff}
+details.desc ol{margin:6px 0;padding-inline-start:20px;line-height:1.5}
+.steps ol{display:flex;gap:4px;margin:0;padding:0;list-style:none;flex:1}
+html.hc{--bg:#000;--panel:#000;--panel2:#0a0a0a;--line:#c9d1d9;--text:#fff;--muted:#e6edf3;--building:#000;--bstroke:#fff;--street:#8b98a8;--main:#c9d1d9;--court:#1f3a1f;--open:#111}
+html.hc .box,html.hc button,html.hc select{border-color:#fff}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media (max-width:900px){
   .layout{grid-template-columns:1fr;height:auto}
   aside{border-right:0;border-top:1px solid var(--line)}
@@ -94,40 +113,50 @@ pre{white-space:pre-wrap;word-break:break-all;background:#0b0f14;padding:8px;bor
 </style>
 </head>
 <body>
-<header>
-  <div class="brand"><b>TIES</b><span id="sub"></span></div>
-  <select id="areaSel" title="מרחב פעולה"></select>
+<a class="skip" href="#panel">דלג לתוכן הראשי</a>
+<header aria-label="סרגל עליון">
+  <div class="brand"><h1>TIES</h1><span id="sub"></span></div>
+  <label for="areaSel" class="sr-only">מרחב פעולה</label>
+  <select id="areaSel"></select>
   <div class="hdr-sp"></div>
-  <span id="timer" class="pill" title="זמן קבלת החלטה">⏱ --:--</span>
-  <span id="queue" class="pill" title="דיווחים בתור לסנכרון">⏳ 0</span>
-  <button id="net" class="pill on" title="הדמיית תקשורת">● מחובר</button>
-  <button id="ingest" class="pill" title="קליטת ידיעה חיה" disabled>📡 ידיעה חדשה</button>
+  <span id="timer" class="pill" role="timer" aria-label="זמן קבלת החלטה">⏱ --:--</span>
+  <span id="queue" class="pill">⏳ 0</span>
+  <button id="net" class="pill on">● מחובר</button>
+  <button id="ingest" class="pill" disabled><span aria-hidden="true">📡</span> ידיעה חדשה</button>
+  <div class="row" role="group" aria-label="תצוגה נגישה">
+    <button id="fsDown" class="pill" aria-label="הקטנת טקסט">א−</button>
+    <button id="fsUp" class="pill" aria-label="הגדלת טקסט">א+</button>
+    <button id="hc" class="pill" aria-pressed="false">ניגודיות גבוהה</button>
+    <a class="pill" href="accessibility.html">הצהרת נגישות</a>
+  </div>
 </header>
-<nav class="steps" id="steps"></nav>
-<div class="layout">
-  <section class="mapwrap">
-    <svg id="map" viewBox="0 0 600 400" role="img" aria-label="מפת גזרה"></svg>
-    <div class="legend">
+<nav class="steps" id="steps" aria-label="שלבי התהליך"></nav>
+<main class="layout" id="main">
+  <section class="mapwrap" aria-label="מפת מרחב הפעולה">
+    <svg id="map" viewBox="0 0 600 400" role="group" aria-label="מפת גזרה" tabindex="-1"></svg>
+    <div class="legend" aria-label="מקרא">
       <span><i style="background:var(--main)"></i>ציר ראשי</span>
       <span><i style="background:var(--street)"></i>רחוב צדדי</span>
       <span><i style="background:var(--court)"></i>חצר / שטח פתוח</span>
       <span><i style="background:var(--jump)"></i>בית קפיצה</span>
       <span><i style="background:var(--building)"></i>מבנה</span>
-      <span>🎯 צליפה · 💣 מטען · 🛸 רחפן · 👁 תצפית · 🚀 נ״ט</span>
+      <span><span aria-hidden="true">🎯</span> צליפה · <span aria-hidden="true">💣</span> מטען · <span aria-hidden="true">🛸</span> רחפן · <span aria-hidden="true">👁</span> תצפית · <span aria-hidden="true">🚀</span> נ״ט</span>
       <label><input type="checkbox" id="showFiltered"> הצג אינדיקציות שסוננו</label>
       <label id="satWrap"><input type="checkbox" id="sat"> רקע לוויין (דורש אינטרנט)</label>
     </div>
-    <div class="attr" id="attr"></div>
+    <p class="attr" id="attr"></p>
+    <p class="muted">תיאור מילולי של כל ציר והאיומים בו מופיע בכרטיסיית ההסברתיות שבלוח המשימה (״תיאור הציר במילים״).</p>
   </section>
-  <aside>
-    <div class="tabs">
-      <button data-tab="mission" class="act">משימה</button>
-      <button data-tab="debrief">תחקיר ולמידה</button>
+  <aside aria-label="לוח משימה">
+    <div class="tabs" role="group" aria-label="תצוגת לוח">
+      <button data-tab="mission" class="act" aria-pressed="true">משימה</button>
+      <button data-tab="debrief" aria-pressed="false">תחקיר ולמידה</button>
     </div>
-    <div id="panel"></div>
+    <div id="panel" tabindex="-1"></div>
   </aside>
-</div>
-<div id="toast"></div>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="sr" class="sr-only" aria-live="polite"></div>
 
 <!-- נתוני מפה אמיתיים (OpenStreetMap) נטענים מקובץ מקומי – עובד גם ללא רשת -->
 <script src="data/khan-younis.js"></script>
@@ -152,6 +181,7 @@ const TYPES={
   drone:{name:"איום רחפנים",icon:"🛸",kind:"area",rm:60}
 };
 const RICON={pattern:"📈",anomaly:"⚠️",terrain:"⛰️"};
+const RLBL={pattern:"תבנית היסטורית",anomaly:"אנומליה",terrain:"טופוגרפיה"};
 /* מקורות: הלוחם לעולם אינו רואה את סוג המקור – רק ציון אמינות מופשט */
 const PRIOR={
   ind:{door_jump:{a:22,b:3,label:"מטען פתח בבית קפיצה (תבנית)"},blue_barrel:{a:2,b:6,label:"חבית כחולה בשולי ציר"}},
@@ -225,7 +255,8 @@ const KHAN_THREATS=[
 ];
 const KHAN_LIVE={id:"KN1",type:"drone",pos:[627,347],sev:3,prob:.5,live:true,sources:[{k:"HUMINT",age:0,q:.85}],
   reasons:[["anomaly","דיווח חי מכוח שכן: רחפן מרחף מעל הסמטאות"],["pattern","שימוש ברחפני תקיפה בגזרה בשבוע האחרון"],["terrain","סמטאות וחצרות פתוחות למעלה – אין כיסוי עילי"]]};
-const STREET_HE={"Jamal Abd al-Nasser":"רח׳ ג׳מאל עבד א-נאצר","Sharia Al-Seka":"רח׳ א-סכה","Sharia Al-Bahr":"רח׳ אל-בחר","Al Sonya St.":"רח׳ א-סוניה","Sharia Al-Quds":"רח׳ אל-קודס","Jalal St.":"רח׳ ג׳לאל"};
+const STREET_HE={"Jamal Abd al-Nasser":"רח׳ ג׳מאל עבד א-נאצר","Sharia Al-Seka":"רח׳ א-סכה","Sharia Al-Bahr":"רח׳ אל-בחר","Al Sonya St.":"רח׳ א-סוניה","Sharia Al-Quds":"רח׳ אל-קודס","Jalal St.":"רח׳ ג׳לאל",
+  "Al Sonya Sq.":"כיכר א-סוניה","Abo Hmeid RoundAbout":"כיכר אבו חמיד","Shurrab":"רח׳ שוראב","AlSeqaly":"רח׳ א-סקאלי","El Aga":"רח׳ אל-אע׳א"};
 
 /* ============ בניית מרחבים ============ */
 const AREAS={};
@@ -240,7 +271,7 @@ function segDist(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy;let t=
 const ROAD_CLS={trunk:["=",8],primary:["=",8],secondary:["=",7],tertiary:["=",6],residential:[".",4],unclassified:[".",4],living_street:[".",4],service:[".",3.5],pedestrian:[".",3],footway:[".",2.5],path:[".",2.5],steps:[".",2.5],track:[".",3]};
 function rasterize(D,cell){
   const W=Math.ceil(D.w/cell),H=Math.ceil(D.h/cell);
-  const g=new Array(W*H).fill("c"),bid=new Int32Array(W*H);
+  const g=new Array(W*H).fill("c"),bid=new Int32Array(W*H),rn=new Int16Array(W*H),names=[""]; // rn = שם הרחוב בכל תא (לתיאור המילולי)
   D.buildings.forEach((p,bi)=>{
     let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<p.length;i+=2){x0=Math.min(x0,p[i]);x1=Math.max(x1,p[i]);y0=Math.min(y0,p[i+1]);y1=Math.max(y1,p[i+1])}
     for(let cy=Math.max(0,Math.floor(y0/cell));cy<=Math.min(H-1,Math.floor(y1/cell));cy++)
@@ -249,17 +280,18 @@ function rasterize(D,cell){
   });
   for(const r of D.roads){
     const rc=ROAD_CLS[r.c];if(!rc)continue;const ch=rc[0],hw=Math.max(rc[1],cell*.75);const p=r.p;
+    let ni=0;if(r.n){ni=names.indexOf(r.n);if(ni<0){names.push(r.n);ni=names.length-1}}
     for(let i=0;i+3<p.length;i+=2){
       const ax=p[i],ay=p[i+1],bx=p[i+2],by=p[i+3];
       for(let cy=Math.max(0,Math.floor((Math.min(ay,by)-hw)/cell));cy<=Math.min(H-1,Math.floor((Math.max(ay,by)+hw)/cell));cy++)
         for(let cx=Math.max(0,Math.floor((Math.min(ax,bx)-hw)/cell));cx<=Math.min(W-1,Math.floor((Math.max(ax,bx)+hw)/cell));cx++){
           const k=cy*W+cx;if(g[k]==="="&&ch===".")continue;
-          if(segDist((cx+.5)*cell,(cy+.5)*cell,ax,ay,bx,by)<=hw){g[k]=ch;bid[k]=0}
+          if(segDist((cx+.5)*cell,(cy+.5)*cell,ax,ay,bx,by)<=hw){g[k]=ch;bid[k]=0;if(ni&&(!rn[k]||ch==="="))rn[k]=ni}
         }
     }
   }
   const map=[];for(let y=0;y<H;y++)map.push(g.slice(y*W,y*W+W).join(""));
-  return {map,bid};
+  return {map,bid,rn,names};
 }
 function streetLabels(D){ // תווית לכל רחוב בעל שם – על המקטע הארוך ביותר שבתוך התיחום
   const best={},m=30,inside=(x,y)=>x>m&&y>m&&x<D.w-m&&y<D.h-m;
@@ -268,13 +300,13 @@ function streetLabels(D){ // תווית לכל רחוב בעל שם – על ה�
       const L=Math.hypot(bx-ax,by-ay);if(!best[r.n]||L>best[r.n].L)best[r.n]={L,ax,ay,bx,by}}}
   return Object.entries(best).filter(([,v])=>v.L>40).map(([n,v])=>{
     let ang=Math.atan2(v.by-v.ay,v.bx-v.ax)*180/Math.PI;if(ang>90)ang-=180;if(ang<-90)ang+=180;
-    return {x:(v.ax+v.bx)/2,y:(v.ay+v.by)/2,t:STREET_HE[n]||n,s:10,rot:ang};
+    return {x:(v.ax+v.bx)/2,y:(v.ay+v.by)/2,t:STREET_HE[n]||n,lang:STREET_HE[n]?null:"en",s:10,rot:ang};
   });
 }
 if(window.TIES_AREAS&&window.TIES_AREAS.khanYounis){
   const D=window.TIES_AREAS.khanYounis,cell=5,R=rasterize(D,cell);
   AREAS.khan={id:"khan",name:"חאן יונס – מרכז העיר (מפה אמיתית)",sub:"מרחב אמת: חאן יונס (OSM) · נתוני איום מדומים",
-    cell,map:R.map,bid:R.bid,breach:true,vector:D,bbox:D.bbox,
+    cell,map:R.map,bid:R.bid,rn:R.rn,rnames:R.names,breach:true,vector:D,bbox:D.bbox,
     ter:{"=":{pass:true,spm:.4,exposed:1,name:"ציר ראשי"},"c":{pass:true,spm:.75,exposed:.3,name:"חצרות / שטח פתוח"}},
     origin:[60,50],dest:[176,90],oName:"אלפא",dName:"בראבו",threats:KHAN_THREATS,live:KHAN_LIVE,labels:streetLabels(D),
     mission:"המשימה: תנועה רגלית ממוצא ליעד במרכז חאן יונס. שכבת המפה אמיתית (OpenStreetMap); כל נתוני האיום מדומים."};
@@ -288,7 +320,7 @@ for(const a of Object.values(AREAS))for(const t of [...a.threats,a.live].filter(
 /* ============ מצב ושמירה מקומית (Offline-First) ============ */
 const LS="ties.mvp.v1";
 const clone=o=>JSON.parse(JSON.stringify(o));
-function freshPersist(){return {ind:clone(PRIOR.ind),src:clone(PRIOR.src),reports:[],syncLog:[],online:true,before:null,area:"schematic",sat:false}}
+function freshPersist(){return {ind:clone(PRIOR.ind),src:clone(PRIOR.src),reports:[],syncLog:[],online:true,before:null,area:"schematic",sat:false,fs:1,hc:false}}
 function load(){try{const v=JSON.parse(localStorage.getItem(LS));if(v&&v.ind&&v.src)return v}catch(e){}return freshPersist()}
 function save(){try{localStorage.setItem(LS,JSON.stringify(S.persist))}catch(e){}}
 const S={origin:null,dest:null,rifles:3,eng:false,stage:"plan",routes:[],visible:[],filt:null,selected:null,
@@ -316,7 +348,12 @@ const inb=c=>c[0]>=0&&c[1]>=0&&c[0]<W&&c[1]<H;
 const passable=c=>inb(c)&&ter(c).pass;
 const cheb=(a,b)=>Math.max(Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1]));
 const U=()=>W*CELL/600; // קנה מידה לסמלים במפה
-function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),3200)}
+// הודעות: אזור חי (aria-live) – מוקראות לקוראי מסך; מוצגות 6 שנ׳, ומושהות כשהעכבר עליהן
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(hideToast,6000)}
+function hideToast(){const t=$("#toast");if(t.matches(":hover")){t._h=setTimeout(hideToast,1500);return}t.classList.remove("show")}
+const say=m=>{const s=$("#sr");s.textContent="";setTimeout(()=>s.textContent=m,30)}; // הכרזה לקורא מסך בלבד
+const ic=e=>`<span aria-hidden="true">${e}</span>`;
+const reduceMotion=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mean=s=>s.a/(s.a+s.b);
 
 /* ============ מנוע מסלולים (Pathfinding & Risk Trade-off) ============ */
@@ -469,7 +506,9 @@ function buildSegs(path){
   }
   return segs;
 }
-const ST={clean:"✅ ציר נקי",verified:"⚠️ אומת חשד",bypass:"↪️ בוצע מעקף",contact:"💥 נתקלנו"};
+const ST={clean:["✅","ציר נקי"],verified:["⚠️","אומת חשד"],bypass:["↪️","בוצע מעקף"],contact:["💥","נתקלנו"]};
+const stl=s=>ST[s].join(" ");            // טקסט רגיל (הודעות)
+const sth=s=>ic(ST[s][0])+" "+ST[s][1];  // HTML – האימוג׳י מוסתר מקוראי מסך
 function report(st){
   const seg=S.segs[S.segIdx];if(!seg)return;
   const t0=performance.now();
@@ -478,7 +517,7 @@ function report(st){
   save();S.segIdx++;
   if(S.segIdx>=S.segs.length)S.stage="arrived";
   render();
-  toast(`${ST[st]} · נקלט בלחיצה אחת (${Math.round(performance.now()-t0)} מ״ש)${S.persist.online?"":" · נשמר מקומית"}`);
+  toast(`${stl(st)} · נקלט בלחיצה אחת (${Math.round(performance.now()-t0)} מ״ש)${S.persist.online?"":" · נשמר מקומית"}`);
   setTimeout(trySync,400);
 }
 function trySync(){
@@ -537,9 +576,12 @@ const STEPS=["דקירת מרחב","מיפוי סכנות (אד״ן)","אישו�
 const STAGE_IDX={plan:0,pending:2,approved:3,moving:4,arrived:5};
 function renderHeader(){
   const i=S.tab==="debrief"?5:STAGE_IDX[S.stage];
-  $("#steps").innerHTML=STEPS.map((s,k)=>`<div class="step ${k<i?"done":k===i?"act":""}">${k<i?"✓ ":""}${k+1}. ${s}</div>`).join("");
+  $("#steps").innerHTML="<ol>"+STEPS.map((s,k)=>`<li><div class="step ${k<i?"done":k===i?"act":""}" ${k===i?'aria-current="step"':""}>${k<i?'<span aria-hidden="true">✓ </span><span class="sr-only">הושלם: </span>':""}${k+1}. ${s}</div></li>`).join("")+"</ol>";
   const n=$("#net");n.className="pill "+(S.persist.online?"on":"off");n.textContent=S.persist.online?"● מחובר (מוצפן)":"○ מנותק – Offline";
-  $("#queue").textContent="⏳ "+S.persist.reports.filter(r=>!r.synced).length+" בתור";
+  n.setAttribute("aria-pressed",String(S.persist.online));n.setAttribute("aria-label",`הדמיית תקשורת: ${S.persist.online?"מחובר":"מנותק"}. לחיצה מחליפה מצב`);
+  const qn=S.persist.reports.filter(r=>!r.synced).length;
+  $("#queue").textContent="⏳ "+qn+" בתור";$("#queue").setAttribute("aria-label",`${qn} דיווחים ממתינים לסנכרון`);
+  $("#hc").setAttribute("aria-pressed",String(!!S.persist.hc));
   $("#ingest").disabled=!S.routes.length||S.ingested||!A.live;
   $("#sub").textContent=A.sub;
   $("#areaSel").value=A.id;
@@ -560,6 +602,7 @@ function renderMap(){
   const u=U(),VW=W*CELL,VH=H*CELL;let h="";
   const svg=svgEl();svg.setAttribute("viewBox",`0 0 ${VW} ${VH}`);
   const sel=S.selected?route(S.selected):null;
+  h+=`<g aria-hidden="true">`; // שכבות רקע וצירים – דקורטיביות לקורא מסך (התיאור המילולי בלוח)
   if(A.vector){
     const D=A.vector,sat=S.persist.sat&&S.persist.online;
     h+=`<rect width="${VW}" height="${VH}" fill="var(--open)"/>`;
@@ -576,7 +619,7 @@ function renderMap(){
       h+=`<rect x="${x*CELL}" y="${y*CELL}" width="${CELL}" height="${CELL}" fill="${f}" stroke="${ch==="#"?"var(--bstroke)":"none"}"/>`;
     }
   }
-  for(const l of A.labels)h+=`<text x="${l.x}" y="${l.y}" fill="${l.c||"#e6edf3"}" font-size="${l.s*u}" text-anchor="middle" opacity=".75" ${l.rot!=null?`transform="rotate(${l.rot.toFixed(1)} ${l.x} ${l.y})"`:""} style="paint-order:stroke" stroke="#0b0f14" stroke-width="${2*u}">${l.t}</text>`;
+  for(const l of A.labels)h+=`<text ${l.lang?`lang="${l.lang}"`:""} x="${l.x}" y="${l.y}" fill="${l.c||"#e6edf3"}" font-size="${l.s*u}" text-anchor="middle" opacity=".75" ${l.rot!=null?`transform="rotate(${l.rot.toFixed(1)} ${l.x} ${l.y})"`:""} style="paint-order:stroke" stroke="#0b0f14" stroke-width="${2*u}">${l.t}</text>`;
   h+=`<g opacity=".8"><line x1="${20*u}" y1="${VH-15*u}" x2="${20*u+100}" y2="${VH-15*u}" stroke="#e6edf3" stroke-width="${2*u}"/><text x="${20*u+50}" y="${VH-20*u}" fill="#e6edf3" font-size="${10*u}" text-anchor="middle">100 מ׳</text></g>`;
   h+=`<text x="${VW-20*u}" y="${22*u}" fill="#e6edf3" font-size="${12*u}" text-anchor="middle">▲ צ</text>`;
   // צירים
@@ -598,108 +641,139 @@ function renderMap(){
       if(i===S.segIdx)h+=`<polyline points="${sg.cells.map(c=>`${cx(c)},${cy(c)}`).join(" ")}" fill="none" stroke="#fff" stroke-width="${2*u}" stroke-dasharray="${3*u} ${4*u}"/>`;
     });
   }
-  // איומים
+  // סמן מקלדת לבחירת נקודה
+  if(S.tapMode&&S.kc)h+=`<rect x="${S.kc[0]*CELL-CELL}" y="${S.kc[1]*CELL-CELL}" width="${CELL*3}" height="${CELL*3}" fill="none" stroke="#ffd33d" stroke-width="${2.5*u}"/><circle cx="${cx(S.kc)}" cy="${cy(S.kc)}" r="${3*u}" fill="#ffd33d"/>`;
+  h+=`</g>`;
+  // איומים – כפתורים נגישים במקלדת
   const list=S.showFiltered?S.threats.filter(t=>t.cell&&t.type):S.visible;
   for(const t of list){
     const shown=S.visible.includes(t);const T=TYPES[t.type];const x=cx(t.cell),y=cy(t.cell);
     const it=sel&&sel.items.find(i=>i.th===t);
     if(shown&&T.kind!=="point")h+=`<circle cx="${x}" cy="${y}" r="${T.rm}" fill="${T.kind==="area"?"#a371f7":"#f85149"}" opacity="${S.focus===t.id?.16:.06}"/>`;
     if(it&&(it.cover||it.eng))h+=`<circle cx="${x}" cy="${y}" r="${13*u}" fill="none" stroke="var(--ok)" stroke-width="${2.5*u}" ${it.eng?`stroke-dasharray="${3*u} ${2*u}"`:""}/>`;
-    h+=`<g class="thm" data-id="${t.id}" style="cursor:pointer" opacity="${shown?1:.35}"><circle cx="${x}" cy="${y}" r="${10*u}" fill="${shown?"#0b0f14":"#333"}" stroke="${S.focus===t.id?"#fff":t.live?"#a371f7":"#f85149"}" stroke-width="${(S.focus===t.id?2.5:1.5)*u}"/><text x="${x}" y="${y+4*u}" font-size="${11*u}" text-anchor="middle">${T.icon}</text></g>`;
+    const lab=`${T.name}${shown?`, סבירות ${pct(prob(t))}, אמינות ${confInfo(t,conf(t)).lv}${it&&it.cover?", מכוסה בחיפוי":""}`:", סוננה"}`;
+    h+=`<g class="thm" data-id="${t.id}" role="button" tabindex="${shown?0:-1}" aria-label="${lab}" style="cursor:pointer" opacity="${shown?1:.35}"><circle cx="${x}" cy="${y}" r="${11.5*u}" fill="none" stroke="#e6edf3" stroke-width="${1.2*u}"/><circle cx="${x}" cy="${y}" r="${10*u}" fill="${shown?"#0b0f14":"#333"}" stroke="${S.focus===t.id?"#fff":t.live?"#a371f7":"#f85149"}" stroke-width="${(S.focus===t.id?2.5:1.5)*u}"/><text x="${x}" y="${y+4*u}" font-size="${11*u}" text-anchor="middle">${T.icon}</text></g>`;
   }
   // מוצא / יעד
   const o=S.origin,d=S.dest,isDef=key(o)===key(A.origin)&&key(d)===key(A.dest);
-  h+=`<g><circle cx="${cx(o)}" cy="${cy(o)}" r="${9*u}" fill="var(--ok)" stroke="#fff" stroke-width="${2*u}"/><text x="${cx(o)}" y="${cy(o)-13*u}" font-size="${11*u}" fill="#fff" text-anchor="middle" font-weight="700" style="paint-order:stroke" stroke="#0b0f14" stroke-width="${2*u}">${isDef?A.oName:"מוצא"}</text></g>`;
-  h+=`<g><rect x="${cx(d)-9*u}" y="${cy(d)-9*u}" width="${18*u}" height="${18*u}" rx="${3*u}" fill="var(--bad)" stroke="#fff" stroke-width="${2*u}"/><text x="${cx(d)}" y="${cy(d)-13*u}" font-size="${11*u}" fill="#fff" text-anchor="middle" font-weight="700" style="paint-order:stroke" stroke="#0b0f14" stroke-width="${2*u}">${isDef?A.dName:"יעד"}</text></g>`;
+  h+=`<g aria-hidden="true"><circle cx="${cx(o)}" cy="${cy(o)}" r="${9*u}" fill="var(--ok)" stroke="#fff" stroke-width="${2*u}"/><text x="${cx(o)}" y="${cy(o)-13*u}" font-size="${11*u}" fill="#fff" text-anchor="middle" font-weight="700" style="paint-order:stroke" stroke="#0b0f14" stroke-width="${2*u}">${isDef?A.oName:"מוצא"}</text></g>`;
+  h+=`<g aria-hidden="true"><rect x="${cx(d)-9*u}" y="${cy(d)-9*u}" width="${18*u}" height="${18*u}" rx="${3*u}" fill="var(--bad)" stroke="#fff" stroke-width="${2*u}"/><text x="${cx(d)}" y="${cy(d)-13*u}" font-size="${11*u}" fill="#fff" text-anchor="middle" font-weight="700" style="paint-order:stroke" stroke="#0b0f14" stroke-width="${2*u}">${isDef?A.dName:"יעד"}</text></g>`;
   svg.innerHTML=h;svg.classList.toggle("tapmode",!!S.tapMode);
+  svg.setAttribute("aria-label",mapSummary());
 }
-function meter(label,v,col){return `<div class="meter"><span style="min-width:62px">${label}</span><div class="bar"><i style="width:${Math.round(v*100)}%;background:${col}"></i></div><span>${pct(v)}</span></div>`}
+const posText=c=>`${c[0]*CELL} מ׳ מזרחה, ${c[1]*CELL} מ׳ דרומה מהפינה הצפון-מערבית`;
+function mapSummary(){
+  let s=`מפת ${A.name}. מוצא: ${posText(S.origin)}. יעד: ${posText(S.dest)}.`;
+  if(S.routes.length)s+=` ${S.routes.length} חלופות ציר: `+S.routes.map(r=>`ציר ${r.letter}, ${r.name}, ${r.dist} מ׳, סיכון ${pct(r.risk)}`).join("; ")+`. ${S.visible.length} אינדיקציות מוצגות – ניתן לעבור ביניהן במקש Tab.`;
+  if(S.tapMode)s+=` מצב בחירת ${S.tapMode==="origin"?"מוצא":"יעד"}: חיצים להזזה (Shift לצעד גדול), Enter לבחירה, Escape לביטול.`;
+  return s;
+}
+function meter(label,v,col){return `<div class="meter"><span style="min-width:62px">${label}</span><div class="bar" aria-hidden="true"><i style="width:${Math.round(v*100)}%;background:${col}"></i></div><span>${pct(v)}</span></div>`}
 function threatHTML(it){
   const t=it.th,T=TYPES[t.type],ci=confInfo(t,it.c);
   const ccol=ci.cls==="hi"?"#79c0ff":ci.cls==="mid"?"#4d7ea8":"#3a4a5c";
   let mit="";
-  if(it.cover)mit=`<span class="mit ok">🛡 חיפוי מוקצה – קנה ${it.cover}</span>`;
-  else if(it.eng)mit=`<span class="mit ok">🛠 זיכוי הנדסי מקדים – הסיכון הופחת</span>`;
+  if(it.cover)mit=`<span class="mit ok">${ic("🛡")} חיפוי מוקצה – קנה ${it.cover}</span>`;
+  else if(it.eng)mit=`<span class="mit ok">${ic("🛠")} זיכוי הנדסי מקדים – הסיכון הופחת</span>`;
   else if(T.kind==="los")mit=`<span class="mit bad">ללא כיסוי – אין קנים פנויים</span>`;
   else if(t.type==="ied_door")mit=`<span class="mit info">ניתן להפחית בזיכוי הנדסי מקדים</span>`;
   else if(t.type==="ied_side")mit=`<span class="mit info">שמור מרחק / מעקף נקודתי</span>`;
   return `<div class="th ${S.focus===t.id?"focus":""}" data-id="${t.id}">
-    <div class="th-h"><span class="ic">${T.icon}</span><b>${T.name}</b>${t.live?'<span class="chip">חדש · חי</span>':""}<span class="muted">${it.at} מ׳ מהמוצא</span><span class="contrib">${pct(it.share)} מהסיכון</span></div>
+    <div class="th-h"><span class="ic" aria-hidden="true">${T.icon}</span><h3 style="margin:0;font-size:1rem">${T.name}</h3>${t.live?'<span class="chip">חדש · חי</span>':""}<span class="muted">${it.at} מ׳ מהמוצא</span><span class="contrib">${pct(it.share)} מהסיכון</span></div>
     ${meter("סבירות",it.p,it.p>=.6?"var(--bad)":it.p>=.35?"var(--warn)":"#6e7681")}
     ${meter("אמינות",it.c,ccol)}
     <div class="muted" style="margin-top:4px">אמינות ${ci.lv} · ${ci.d} · עודכן לפני ${minAge(t)} דק׳</div>
-    <ul class="why">${t.reasons.slice(0,3).map(([k,s])=>`<li><span>${RICON[k]}</span>${s}</li>`).join("")}</ul>
+    <ul class="why" aria-label="נימוקים">${t.reasons.slice(0,3).map(([k,s])=>`<li><span aria-hidden="true">${RICON[k]}</span><span class="sr-only">${RLBL[k]}: </span>${s}</li>`).join("")}</ul>
     ${mit}</div>`;
 }
 function resourcesHTML(){
-  return `<div class="box"><h3>משאבים זמינים</h3>
-    <div class="row" style="justify-content:space-between"><span>קנים פנויים לחיפוי</span>
-      <div class="stepper"><button data-act="rif-">−</button><b>${S.rifles}</b><button data-act="rif+">+</button></div></div>
+  return `<div class="box"><h2>משאבים זמינים</h2>
+    <div class="row" style="justify-content:space-between"><span id="rifLbl">קנים פנויים לחיפוי</span>
+      <div class="stepper" role="group" aria-labelledby="rifLbl"><button data-act="rif-" aria-label="הפחת קנה">−</button><b>${S.rifles}<span class="sr-only"> קנים</span></b><button data-act="rif+" aria-label="הוסף קנה">+</button></div></div>
     <label class="row" style="margin-top:8px"><input type="checkbox" id="eng" ${S.eng?"checked":""} style="width:20px;height:20px"> צוות הנדסה זמין לזיכוי מקדים (+4 דק׳)</label></div>`;
 }
 function matrixHTML(){
   const rs=S.routes;const pend=S.stage==="pending";
   const cell=(f)=>rs.map(r=>`<td>${f(r)}</td>`).join("");
-  return `<table class="mx"><thead><tr><th>פרמטר</th>${rs.map(r=>`<td><span class="dot" style="background:var(--${r.id.toLowerCase()})"></span> חלופה ${r.letter}<div class="muted">${r.name}</div></td>`).join("")}</tr></thead><tbody>
-  <tr><th>זמן תנועה</th>${cell(r=>mins(r.time)+(r.engUsed?" <span class='muted'>(כולל זיכוי)</span>":""))}</tr>
-  <tr><th>מרחק</th>${cell(r=>r.dist+" מ׳")}</tr>
-  <tr><th>איום מרכזי</th>${cell(r=>r.items[0]?`${TYPES[r.items[0].th.type].icon} ${TYPES[r.items[0].th.type].name} (${pct(r.items[0].p)})`:"—")}</tr>
-  <tr><th>חוזק ואמינות המקור</th>${cell(r=>{const i=r.items[0];if(!i)return"—";const c=confInfo(i.th,i.c);return `${c.lv}<div class="muted">${c.d}</div>`})}</tr>
-  <tr><th>סיכון משוקלל</th>${cell(r=>{const l=level(r.risk);return `<span class="lv ${l[1]}">${l[0]} · ${pct(r.risk)}</span>`})}</tr>
-  <tr><th>דרישת משאבים</th>${cell(r=>[r.losN?`${r.rifUsed} קנים לחיפוי`:"",r.uncovered?`${r.uncovered} חלונות לא מכוסים`:"",r.hasDoor?(r.engUsed?"צוות הנדסה":"פריצה לבית קפיצה"):r.breached.length?`פריצה ל-${r.breached.length} מבנים`:""].filter(Boolean).join(" · ")||"—")}</tr>
-  ${pend?"":`<tr><th>המלצת TIES</th>${cell(r=>r.id===S.rec?"<b style='color:var(--ok)'>✅ מומלץ</b>":"<b style='color:var(--bad)'>❌ לא מומלץ</b>")}</tr>`}
+  return `<table class="mx"><caption class="sr-only">השוואת חלופות ציר</caption><thead><tr><th scope="col">פרמטר</th>${rs.map(r=>`<th scope="col" style="color:var(--text);font-weight:700"><span class="dot" aria-hidden="true" style="background:var(--${r.id.toLowerCase()})"></span> חלופה ${r.letter}<div class="muted">${r.name}</div></th>`).join("")}</tr></thead><tbody>
+  <tr><th scope="row">זמן תנועה</th>${cell(r=>mins(r.time)+(r.engUsed?" <span class='muted'>(כולל זיכוי)</span>":""))}</tr>
+  <tr><th scope="row">מרחק</th>${cell(r=>r.dist+" מ׳")}</tr>
+  <tr><th scope="row">איום מרכזי</th>${cell(r=>r.items[0]?`${ic(TYPES[r.items[0].th.type].icon)} ${TYPES[r.items[0].th.type].name} (${pct(r.items[0].p)})`:"—")}</tr>
+  <tr><th scope="row">חוזק ואמינות המקור</th>${cell(r=>{const i=r.items[0];if(!i)return"—";const c=confInfo(i.th,i.c);return `${c.lv}<div class="muted">${c.d}</div>`})}</tr>
+  <tr><th scope="row">סיכון משוקלל</th>${cell(r=>{const l=level(r.risk);return `<span class="lv ${l[1]}">${l[0]} · ${pct(r.risk)}</span>`})}</tr>
+  <tr><th scope="row">דרישת משאבים</th>${cell(r=>[r.losN?`${r.rifUsed} קנים לחיפוי`:"",r.uncovered?`${r.uncovered} חלונות לא מכוסים`:"",r.hasDoor?(r.engUsed?"צוות הנדסה":"פריצה לבית קפיצה"):r.breached.length?`פריצה ל-${r.breached.length} מבנים`:""].filter(Boolean).join(" · ")||"—")}</tr>
+  ${pend?"":`<tr><th scope="row">המלצת TIES</th>${cell(r=>r.id===S.rec?`<b style='color:var(--ok)'>${ic("✅")} מומלץ</b>`:`<b style='color:var(--bad)'>${ic("❌")} לא מומלץ</b>`)}</tr>`}
   </tbody></table>`;
 }
 function routeCardHTML(R,withBtn){
   return `<div class="box rcard ${R.id}">
-    <div class="rhead"><h3 style="margin:0"><span class="dot" style="background:var(--${R.id.toLowerCase()})"></span> כרטיסיית הסברתיות · ציר ${R.letter}</h3>${R.id===S.rec?'<span class="lv ok">מומלץ</span>':""}</div>
+    <div class="rhead"><h2 style="margin:0"><span class="dot" aria-hidden="true" style="background:var(--${R.id.toLowerCase()})"></span> כרטיסיית הסברתיות · ציר ${R.letter}</h2>${R.id===S.rec?'<span class="lv ok">מומלץ</span>':""}</div>
     <div class="muted" style="margin:4px 0 6px">${R.name}</div>
-    <ul class="why">${routeWhy(R).map(s=>`<li><span>•</span>${s}</li>`).join("")}</ul>
+    <ul class="why">${routeWhy(R).map(s=>`<li><span aria-hidden="true">•</span>${s}</li>`).join("")}</ul>
+    <details class="desc"><summary>תיאור הציר במילים</summary><ol>${routeDesc(R)}</ol></details>
     ${R.items.map(threatHTML).join("")}
     ${withBtn?`<button class="${R.id===S.rec?"primary":""}" data-act="choose" data-id="${R.id}" style="width:100%;margin-top:8px">בחר ציר ${R.letter} ויציאה לתנועה</button>`:""}
   </div>`;
 }
+// שמות הרחובות לאורך קטע (לפי סדר ההופעה); שם שאין לו תרגום מסומן lang="en" כדי שקורא המסך יבטא אותו נכון
+function streetsOf(cells){
+  if(!A.rn)return "";const seen=[];
+  for(const c of cells){const i=A.rn[c[1]*W+c[0]];if(i&&!seen.includes(i))seen.push(i)}
+  if(!seen.length)return "";
+  return " ("+seen.slice(0,4).map(i=>{const n=A.rnames[i];return STREET_HE[n]||`<span lang="en">${n}</span>`}).join(" ← ")+")";
+}
+// חלופה טקסטואלית למפה: הציר מחולק למקטעים לפי סוג שטח, עם האיומים בכל מקטע
+function routeDesc(R){
+  const p=R.path,runs=[];
+  p.forEach((c,i)=>{const n=ter(c).name,l=runs[runs.length-1];if(l&&l.n===n)l.e=i;else runs.push({s:i,e:i,n})});
+  const m=[]; // מיזוג קטעים קצרים (פחות מ-25 מ׳) לקטע הקודם, כדי שהתיאור יהיה קריא
+  for(const r of runs){const l=m[m.length-1];if(l&&((r.e-r.s+1)*CELL<25||l.n===r.n))l.e=r.e;else m.push({...r})}
+  return m.map(r=>{const cells=p.slice(r.s,r.e+1),th=[...new Set(R.items.filter(it=>exposure(it.th,cells)>0).map(it=>TYPES[it.th.type].name))];
+    return `<li>${r.s*CELL}–${r.e*CELL} מ׳: ${r.n}${streetsOf(cells)}${th.length?` · איומים: ${th.join(", ")}`:""}</li>`}).join("")
+    +`<li>הגעה ליעד · סה״כ ${R.dist} מ׳, כ-${mins(R.time)}.</li>`;
+}
 function missionHTML(){
   if(S.stage==="plan"){
-    return `<div class="box"><h3>1. דקירת נקודת מוצא ויעד</h3>
+    return `<div class="box"><h2>1. דקירת נקודת מוצא ויעד</h2>
       <p class="muted" style="margin:0 0 8px">לחץ על כפתור ואז על נקודה עבירה במפה (רחוב / חצר).</p>
-      <div class="row"><button data-act="tap-origin" class="${S.tapMode==="origin"?"primary":""}">📍 מוצא</button>
-      <button data-act="tap-dest" class="${S.tapMode==="dest"?"primary":""}">🎯 יעד</button>
+      <p class="muted" style="margin:0 0 8px">במקלדת: בחר כפתור, ואז חיצים להזזת הסמן במפה ו-Enter לבחירה.</p>
+      <div class="row"><button data-act="tap-origin" aria-pressed="${S.tapMode==="origin"}" class="${S.tapMode==="origin"?"primary":""}">${ic("📍")} בחירת מוצא</button>
+      <button data-act="tap-dest" aria-pressed="${S.tapMode==="dest"}" class="${S.tapMode==="dest"?"primary":""}">${ic("🎯")} בחירת יעד</button>
       <button class="ghost" data-act="reset-pts">איפוס לתרחיש</button></div></div>
       ${resourcesHTML()}
-      <button class="primary" data-act="plan" style="width:100%;min-height:56px;font-size:17px">מיפוי סכנות וחישוב צירים</button>
+      <button class="primary" data-act="plan" style="width:100%;min-height:56px;font-size:1.13rem">מיפוי סכנות וחישוב צירים</button>
       <p class="muted">${A.mission}</p>`;
   }
   const f=S.filt;
-  const filt=`<div class="muted" style="margin-bottom:10px">🔎 מוצגות <b>${f.shown}</b> מתוך ${f.total} אינדיקציות · סוננו: ${f.out} מחוץ למרחב, ${f.expired} פג תוקף, ${f.dup} כפילות, ${f.empty} ללא תוכן</div>`;
+  const filt=`<div class="muted" style="margin-bottom:10px">${ic("🔎")} מוצגות <b>${f.shown}</b> מתוך ${f.total} אינדיקציות · סוננו: ${f.out} מחוץ למרחב, ${f.expired} פג תוקף, ${f.dup} כפילות, ${f.empty} ללא תוכן</div>`;
   if(S.stage==="pending"){
-    return filt+`<div class="box gate"><h3>⏳ ממתין לאישור קמ״ן יחידה</h3>
+    return filt+`<div class="box gate"><h2>${ic("⏳")} ממתין לאישור קמ״ן יחידה</h2>
       <p class="muted" style="margin:0 0 10px">${S.routes.length} חלופות ציר והערכת הסיכונים הועברו לאישור מקצועי (Human-in-the-Loop) לפני הפצה למכשיר הקצה.</p>
-      <div class="row"><button class="primary" data-act="approve">✔ אישור קמ״ן (הדמיה)</button><button data-act="back">חזרה לתכנון</button></div></div>
-      <div class="box" style="opacity:.6"><h3>טיוטה – מטריצת השוואה</h3>${matrixHTML()}</div>`;
+      <div class="row"><button class="primary" data-act="approve">${ic("✔")} אישור קמ״ן (הדמיה)</button><button data-act="back">חזרה לתכנון</button></div></div>
+      <div class="box" style="opacity:.6"><h2>טיוטה – מטריצת השוואה</h2>${matrixHTML()}</div>`;
   }
   if(S.stage==="approved"){
     const alt=altSuggestion();
-    return filt+`<div class="box rec"><h3>🧭 המלצת TIES <span class="muted">(אושר ע״י קמ״ן)</span></h3>${recText().map(s=>`<p>${s}</p>`).join("")}
-      ${alt?`<p class="muted">${alt}</p><button data-act="eng-on">🛠 החל זיכוי הנדסי</button>`:""}</div>
-      <div class="box"><h3>מטריצת השוואת חלופות</h3>${matrixHTML()}</div>
+    return filt+`<div class="box rec"><h2>${ic("🧭")} המלצת TIES <span class="muted">(אושר ע״י קמ״ן)</span></h2>${recText().map(s=>`<p>${s}</p>`).join("")}
+      ${alt?`<p class="muted">${alt}</p><button data-act="eng-on">${ic("🛠")} החל זיכוי הנדסי</button>`:""}</div>
+      <div class="box"><h2>מטריצת השוואת חלופות</h2>${matrixHTML()}</div>
       ${resourcesHTML()}
       ${[route(S.rec),...S.routes.filter(r=>r.id!==S.rec)].map(r=>routeCardHTML(r,true)).join("")}`;
   }
   const R=route(S.selected);
-  const done=S.segs.filter(s=>s.st).map(s=>`<div><span>מקטע ${s.i+1} · ${s.name}</span><span>${ST[s.st]}</span></div>`).join("");
+  const done=S.segs.filter(s=>s.st).map(s=>`<div><span>מקטע ${s.i+1} · ${s.name}</span><span>${sth(s.st)}</span></div>`).join("");
   if(S.stage==="moving"){
     const sg=S.segs[S.segIdx];
-    return `<div class="box"><h3>בתנועה · ציר ${R.letter}</h3><div class="muted">${R.name} · החלטה התקבלה תוך ${Math.round(S.decisionMs/1000)} שנ׳</div>
+    return `<div class="box"><h2>בתנועה · ציר ${R.letter}</h2><div class="muted">${R.name} · החלטה התקבלה תוך ${Math.round(S.decisionMs/1000)} שנ׳</div>
       <div class="seglist" style="margin-top:8px">${done}</div></div>
-      <div class="box" style="border-color:#fff3"><h3>מקטע ${sg.i+1}/${S.segs.length} · ${sg.from}–${sg.to} מ׳ · ${sg.name}</h3>
-      <div>${sg.th.length?sg.th.map(t=>`<span class="chip">${TYPES[t.type].icon} ${TYPES[t.type].name}</span>`).join(""):'<span class="muted">אין איומים ידועים במקטע</span>'}</div>
-      <div class="fb"><button class="c1" data-act="fb" data-st="clean">${ST.clean}</button><button class="c2" data-act="fb" data-st="verified">${ST.verified}</button>
-      <button class="c3" data-act="fb" data-st="bypass">${ST.bypass}</button><button class="c4" data-act="fb" data-st="contact">${ST.contact}</button></div>
+      <div class="box" style="border-color:#fff3"><h2>מקטע ${sg.i+1}/${S.segs.length} · ${sg.from}–${sg.to} מ׳ · ${sg.name}</h2>
+      <div>${sg.th.length?sg.th.map(t=>`<span class="chip">${ic(TYPES[t.type].icon)} ${TYPES[t.type].name}</span>`).join(""):'<span class="muted">אין איומים ידועים במקטע</span>'}</div>
+      <div class="fb" role="group" aria-label="דיווח שטח בלחיצה אחת"><button class="c1" data-act="fb" data-st="clean">${sth("clean")}</button><button class="c2" data-act="fb" data-st="verified">${sth("verified")}</button>
+      <button class="c3" data-act="fb" data-st="bypass">${sth("bypass")}</button><button class="c4" data-act="fb" data-st="contact">${sth("contact")}</button></div>
       <p class="muted" style="margin:8px 0 0">לחיצה אחת בסיום המקטע · נשמר מקומית ומסונכרן כשיש קשר.</p></div>
       ${routeCardHTML(R,false)}`;
   }
-  return `<div class="box rec"><h3>🏁 הכוח הגיע ליעד</h3><div class="seglist">${done}</div>
+  return `<div class="box rec"><h2>${ic("🏁")} הכוח הגיע ליעד</h2><div class="seglist">${done}</div>
     <p class="muted">הדיווחים נשמרו ${S.persist.online?"וסונכרנו":"מקומית וימתינו לחידוש קשר"}. בתחקיר הם יעדכנו את משקלי האינדיקטורים והמקורות.</p>
     <div class="row"><button class="primary" data-act="to-debrief">מעבר לתחקיר</button><button data-act="new">משימה חדשה</button></div></div>`;
 }
@@ -708,20 +782,31 @@ function debriefHTML(){
   const pend=P.reports.filter(r=>!r.proc).length;
   const row=(o,k,lbl)=>{const now=mean(o[k]);const was=B?B[o===P.ind?"ind":"src"][k]:null;
     const d=was==null?"":now>was+.001?`<span class="up">▲ ${pct(was)}→</span>`:now<was-.001?`<span class="down">▼ ${pct(was)}→</span>`:"";
-    return `<tr><td>${lbl}</td><td>${d} <b>${pct(now)}</b></td><td class="muted">α=${o[k].a.toFixed(1)} β=${o[k].b.toFixed(1)}</td></tr>`};
+    return `<tr><th scope="row" style="font-weight:400">${lbl}</th><td>${d} <b>${pct(now)}</b></td><td class="muted">α=${o[k].a.toFixed(1)} β=${o[k].b.toFixed(1)}</td></tr>`};
   const sl=P.syncLog[P.syncLog.length-1];
-  return `<div class="box"><h3>דיווחי שטח</h3><p class="muted" style="margin:0 0 8px">${P.reports.length} דיווחים נאספו · ${pend} ממתינים לעיבוד · ${P.reports.filter(r=>!r.synced).length} ממתינים לסנכרון</p>
+  const thead=`<thead><tr><th scope="col">פריט</th><th scope="col">ערך נוכחי</th><th scope="col">פרמטרים</th></tr></thead>`;
+  return `<div class="box"><h2>דיווחי שטח</h2><p class="muted" style="margin:0 0 8px">${P.reports.length} דיווחים נאספו · ${pend} ממתינים לעיבוד · ${P.reports.filter(r=>!r.synced).length} ממתינים לסנכרון</p>
     <div class="row"><button class="primary" data-act="process" ${pend?"":"disabled"}>עיבוד תחקיר (עדכון בייסיאני)</button></div></div>
-    <div class="box"><h3>אמינות אינדיקטורים · P(איום אמיתי)</h3><table class="db">${Object.keys(P.ind).map(k=>row(P.ind,k,PRIOR.ind[k].label)).join("")}</table>
+    <div class="box"><h2>אמינות אינדיקטורים · P(איום אמיתי)</h2><table class="db"><caption class="sr-only">אמינות אינדיקטורים</caption>${thead}${Object.keys(P.ind).map(k=>row(P.ind,k,PRIOR.ind[k].label)).join("")}</table>
     <button style="margin-top:8px" data-act="neighbors">הדמיה: 3 כוחות שכנים מדווחים ״חבית כחולה – נקי״</button>
     <p class="muted">שבירת קורלציה: דיווחי ״נקי״ חוזרים מורידים אוטומטית את משקל האינדיקטור.</p></div>
-    <div class="box"><h3>אמינות סוגי מקור <span class="muted">(תצוגת קמ״ן/שרת – לא מוצגת ללוחם)</span></h3><table class="db">${Object.keys(P.src).map(k=>row(P.src,k,PRIOR.src[k].label)).join("")}</table></div>
-    <div class="box"><h3>סנכרון Delta</h3>${sl?`<p class="muted" style="margin:0 0 6px">אחרון: ${new Date(sl.ts).toLocaleTimeString("he-IL")} · ${sl.n} דיווחים · ${sl.bytes} בייט</p><pre>${sl.txt.replace(/</g,"&lt;")}</pre>`:'<p class="muted">טרם בוצע סנכרון.</p>'}</div>
+    <div class="box"><h2>אמינות סוגי מקור <span class="muted">(תצוגת קמ״ן/שרת – לא מוצגת ללוחם)</span></h2><table class="db"><caption class="sr-only">אמינות סוגי מקור</caption>${thead}${Object.keys(P.src).map(k=>row(P.src,k,PRIOR.src[k].label)).join("")}</table></div>
+    <div class="box"><h2>סנכרון Delta</h2>${sl?`<p class="muted" style="margin:0 0 6px">אחרון: ${new Date(sl.ts).toLocaleTimeString("he-IL")} · ${sl.n} דיווחים · ${sl.bytes} בייט</p><pre>${sl.txt.replace(/</g,"&lt;")}</pre>`:'<p class="muted">טרם בוצע סנכרון.</p>'}</div>
     <button class="ghost" data-act="wipe" style="width:100%">איפוס נתוני למידה מקומיים</button>`;
 }
+let lastView=null;
 function renderPanel(){
-  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("act",b.dataset.tab===S.tab));
-  $("#panel").innerHTML=S.tab==="mission"?missionHTML():debriefHTML();
+  document.querySelectorAll(".tabs button").forEach(b=>{const on=b.dataset.tab===S.tab;b.classList.toggle("act",on);b.setAttribute("aria-pressed",String(on))});
+  const p=$("#panel");
+  // שמירת הפוקוס: אם פקד בלוח היה בפוקוס, נחזיר אליו אחרי הרינדור (אחרת הפוקוס נופל לראש העמוד)
+  const ae=document.activeElement;let sel=null;
+  if(ae&&p.contains(ae)){if(ae.id)sel="#"+ae.id;else if(ae.dataset.act)sel=`[data-act="${ae.dataset.act}"]`+(ae.dataset.id?`[data-id="${ae.dataset.id}"]`:"")+(ae.dataset.st?`[data-st="${ae.dataset.st}"]`:"")}
+  p.innerHTML=S.tab==="mission"?missionHTML():debriefHTML();
+  // כשהשלב משתנה – הפוקוס עובר לכותרת הלוח, כדי שקורא מסך ומשתמש מקלדת ימשיכו בזרימה
+  const view=S.tab+":"+S.stage;
+  if(lastView!==null&&view!==lastView&&!S.tapMode){const h=p.querySelector("h2");if(h){h.tabIndex=-1;h.focus({preventScroll:false})}}
+  else if(sel){const el=p.querySelector(sel);if(el)el.focus({preventScroll:true})}
+  lastView=view;
 }
 function render(){renderHeader();renderMap();renderPanel()}
 
@@ -730,12 +815,14 @@ document.addEventListener("click",e=>{
   const tb=e.target.closest(".tabs button");if(tb){S.tab=tb.dataset.tab;render();return}
   const b=e.target.closest("[data-act]");if(!b)return;
   const a=b.dataset.act;
-  if(a==="tap-origin"||a==="tap-dest"){S.tapMode=S.tapMode===a.slice(4)?null:a.slice(4);render();if(S.tapMode)toast("לחץ על נקודה עבירה במפה")}
+  if(a==="tap-origin"||a==="tap-dest"){S.tapMode=S.tapMode===a.slice(4)?null:a.slice(4);S.kc=S.tapMode?(S.tapMode==="origin"?S.origin:S.dest).slice():null;render();
+    if(S.tapMode){toast("לחץ על נקודה עבירה במפה – או השתמש בחיצים ו-Enter");const m=svgEl();m.tabIndex=0;m.focus()}}
   else if(a==="reset-pts"){S.origin=A.origin.slice();S.dest=A.dest.slice();S.tapMode=null;render()}
   else if(a==="plan"){S.tapMode=null;planRoutes()}
   else if(a==="approve"){S.stage="approved";S.tStart=Date.now();render();toast("הצירים אושרו ע״י קמ״ן והופצו למכשיר הקצה")}
   else if(a==="back"){S.stage="plan";S.routes=[];S.ingested=false;S.threats=clone(A.threats);render()}
-  else if(a==="rif-"||a==="rif+"){S.rifles=Math.max(0,Math.min(8,S.rifles+(a==="rif+"?1:-1)));evaluate();render()}
+  else if(a==="rif-"||a==="rif+"){S.rifles=Math.max(0,Math.min(8,S.rifles+(a==="rif+"?1:-1)));evaluate();render();
+    say(`${S.rifles} קנים פנויים${S.routes.length?` · ההמלצה: ציר ${LET[S.rec]}`:""}`)}
   else if(a==="eng-on"){S.eng=true;evaluate();render();toast("זיכוי הנדסי הוחל – ההמלצה חושבה מחדש")}
   else if(a==="choose"){S.selected=b.dataset.id;S.decisionMs=Date.now()-S.tStart;S.segs=buildSegs(route(S.selected).path);S.segIdx=0;S.stage="moving";render();
     toast(`נבחר ציר ${LET[S.selected]}${S.selected===S.rec?" (בהתאם להמלצה)":" (בניגוד להמלצה – נרשם)"}`)}
@@ -753,6 +840,14 @@ document.addEventListener("change",e=>{
   if(e.target.id==="areaSel"){setArea(e.target.value);S.tab="mission";render();toast("מרחב פעולה: "+A.name)}
 });
 $("#net").onclick=()=>setOnline(!S.persist.online);
+// תצוגה נגישה: גודל טקסט וניגודיות גבוהה (נשמרים מקומית)
+function applyView(){
+  document.documentElement.style.fontSize=(15*(S.persist.fs||1))+"px";
+  document.documentElement.classList.toggle("hc",!!S.persist.hc);
+}
+$("#fsUp").onclick=()=>{S.persist.fs=Math.min(1.6,+((S.persist.fs||1)+.1).toFixed(1));save();applyView();say(`גודל טקסט ${Math.round(S.persist.fs*100)}%`)};
+$("#fsDown").onclick=()=>{S.persist.fs=Math.max(.9,+((S.persist.fs||1)-.1).toFixed(1));save();applyView();say(`גודל טקסט ${Math.round(S.persist.fs*100)}%`)};
+$("#hc").onclick=()=>{S.persist.hc=!S.persist.hc;save();applyView();renderHeader();say(S.persist.hc?"ניגודיות גבוהה מופעלת":"ניגודיות גבוהה כבויה")};
 $("#ingest").onclick=()=>{
   if(S.ingested||!S.routes.length||!A.live)return;
   const before=Object.fromEntries(S.routes.map(r=>[r.id,r.risk]));const oldRec=S.rec;
@@ -763,18 +858,38 @@ $("#ingest").onclick=()=>{
 };
 svgEl().addEventListener("click",e=>{
   const m=e.target.closest(".thm");
-  if(m&&!S.tapMode){S.focus=S.focus===m.dataset.id?null:m.dataset.id;render();const el=document.querySelector(`.th[data-id="${S.focus}"]`);if(el)el.scrollIntoView({behavior:"smooth",block:"center"});return}
+  if(m&&!S.tapMode){S.focus=S.focus===m.dataset.id?null:m.dataset.id;render();const el=document.querySelector(`.th[data-id="${S.focus}"]`);
+    if(el){el.tabIndex=-1;el.scrollIntoView({behavior:reduceMotion()?"auto":"smooth",block:"center"});el.focus({preventScroll:true})}
+    else{const g=document.querySelector(`.thm[data-id="${m.dataset.id}"]`);if(g)g.focus();if(S.focus){const t=S.threats.find(x=>x.id===S.focus);if(t)say(`${TYPES[t.type].name} – אינו נמצא על ציר מחושב`)}}
+    return}
   if(!S.tapMode)return;
   const svg=svgEl(),pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;
   const p=pt.matrixTransform(svg.getScreenCTM().inverse());const c=[Math.floor(p.x/CELL),Math.floor(p.y/CELL)];
   if(!passable(c)){toast("נקודה לא עבירה – בחר רחוב או חצר");return}
-  if(S.tapMode==="origin")S.origin=c;else S.dest=c;S.tapMode=null;render();
+  setPoint(c);
+});
+function setPoint(c){
+  const which=S.tapMode==="origin"?"מוצא":"יעד";
+  if(S.tapMode==="origin")S.origin=c;else S.dest=c;S.tapMode=null;S.kc=null;svgEl().tabIndex=-1;render();
+  toast(`${which} נקבע: ${ter(c).name}`);const b=document.querySelector(`[data-act="tap-${which==="מוצא"?"origin":"dest"}"]`);if(b)b.focus();
+}
+// מקלדת: בחירת נקודה במפה בחיצים, ופתיחת איום ב-Enter/רווח
+svgEl().addEventListener("keydown",e=>{
+  const m=e.target.closest&&e.target.closest(".thm");
+  if(m&&(e.key==="Enter"||e.key===" ")){e.preventDefault();m.dispatchEvent(new MouseEvent("click",{bubbles:true}));return}
+  if(!S.tapMode||!S.kc)return;
+  const st=e.shiftKey?5:1,mv={ArrowLeft:[-st,0],ArrowRight:[st,0],ArrowUp:[0,-st],ArrowDown:[0,st]}[e.key];
+  if(mv){e.preventDefault();S.kc=[Math.max(0,Math.min(W-1,S.kc[0]+mv[0])),Math.max(0,Math.min(H-1,S.kc[1]+mv[1]))];renderMap();
+    say(`${posText(S.kc)} · ${passable(S.kc)?ter(S.kc).name:"לא עביר"}`);return}
+  if(e.key==="Enter"||e.key===" "){e.preventDefault();if(!passable(S.kc)){say("נקודה לא עבירה – בחר רחוב או חצר");return}setPoint(S.kc.slice());return}
+  if(e.key==="Escape"){e.preventDefault();S.tapMode=null;S.kc=null;svgEl().tabIndex=-1;render();say("בחירת הנקודה בוטלה")}
 });
 window.addEventListener("online",()=>setOnline(true));
 window.addEventListener("offline",()=>setOnline(false));
 setInterval(()=>{if(S.stage==="approved")updTimer()},1000);
 $("#areaSel").innerHTML=Object.values(AREAS).map(a=>`<option value="${a.id}">${a.name}</option>`).join("");
 $("#sat").checked=!!S.persist.sat;
+applyView();
 setArea(S.persist.area);
 render();
 </script>

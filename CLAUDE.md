@@ -34,6 +34,17 @@ Everything is in `index.html` (inline CSS + JS), sectioned by `/* ==== ... ==== 
 - Each displayed threat has exactly 3 reasons (`pattern` / `anomaly` / `terrain`). Mock threats must stay clearly labelled as mock (attribution line under the map).
 - Colors are CSS tokens on `:root`; layout stacks under 900px; touch targets ≥ 44px.
 
+## Accessibility (Israeli Standard 5568 / WCAG 2.0 AA – required by law)
+Keep these when adding or changing UI:
+- Every control has an accessible name (visible text, `<label>`, or `aria-label`); emoji are decorative – wrap with `ic()` (`aria-hidden`) and keep a text label. Use `stl()`/`sth()` for field-report labels (plain text vs. HTML).
+- Panel sections use `<h2>` (page `<h1>` is the logo); tables need `<th scope>` and a `<caption>`.
+- Everything must work by keyboard: map threat markers are `role=button tabindex=0`; point picking supports arrows/Enter/Esc (`S.kc`, `setPoint()`); `renderPanel()` moves focus to the new heading when the stage changes, and otherwise restores focus to the same control (by `id` or `data-act`/`data-id`/`data-st`) – give new panel controls one of those.
+- Street names: add Hebrew names to `STREET_HE`; untranslated names are rendered with `lang="en"` (`streetsOf()`, map labels).
+- Announce state via `toast()` (`role=status` live region) or `say()` (screen-reader only). Info never by color alone.
+- Text contrast ≥ 4.5:1 (check new colors). Font sizes in `rem` (the A+/A− buttons scale the root). Respect `prefers-reduced-motion` (`reduceMotion()`).
+- The map has a text alternative: `routeDesc()` ("תיאור הציר במילים") and `mapSummary()` (SVG `aria-label`) – update them if the map gains information.
+- `accessibility.html` is the legally required accessibility statement – update it (date, what's accessible, known limitations) with every accessibility-relevant change. Contact details there are placeholders to be filled in.
+
 ## Expected demo numbers (sanity check after engine changes)
 3 rifles, no engineering:
 - Schematic: A (main street) ≈ 56% / 4 min → **recommended**; B (courtyards + jump house) ≈ 85% / 9 min. With engineering: B ≈ 42% / 13 min → recommended. Filter shows 9 of 16.
