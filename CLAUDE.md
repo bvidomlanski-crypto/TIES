@@ -9,7 +9,8 @@ Repo: https://github.com/bvidomlanski-crypto/TIES (public). Work on `dev`, merge
 
 ## Run
 Open `index.html` directly from disk. No build, no server, no npm, no CDN – keep it that way (offline-first is a product requirement). Real-map data is loaded with a plain `<script src="data/khan-younis.js">` (works on `file://`, no fetch).
-- The optional satellite background (Esri World Imagery XYZ tiles as SVG `<image>`) is the only network use; it's off by default and hidden when the simulated network is offline.
+- The satellite background (Esri World Imagery XYZ tiles as SVG `<image>`) is the only network use. It's **on by default** in vector areas (`satOn()`; the user can turn it off with the "🛰 תצ״א" button on the map → `S.persist.satOff`), hidden when the simulated network is offline, and `watchTiles()` shows a message if all tiles fail to load. Default area for new users is `khan`.
+- Live site: https://bvidomlanski-crypto.github.io/TIES/ (GitHub Pages from `main`, root) – every merge into `main` redeploys it.
 - Claude's browser preview loads pages as `data:` URLs, so relative scripts don't load there – use `.claude/launch.json` (local static server, not committed) and `preview_start`.
 
 ## Structure
