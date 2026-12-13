@@ -105,6 +105,20 @@ details.desc ol{margin:6px 0;padding-inline-start:20px;line-height:1.5}
 .steps ol{display:flex;gap:4px;margin:0;padding:0;list-style:none;flex:1}
 html.hc{--bg:#000;--panel:#000;--panel2:#0a0a0a;--line:#c9d1d9;--text:#fff;--muted:#e6edf3;--building:#000;--bstroke:#fff;--street:#8b98a8;--main:#c9d1d9;--court:#1f3a1f;--open:#111}
 html.hc .box,html.hc button,html.hc select{border-color:#fff}
+/* ---- מסך הזדהות ---- */
+body.locked>header,body.locked>nav,body.locked>main,body.locked>.skip{display:none}
+.login{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.lbox{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.lbox .logo{margin:0 0 4px;font-size:1.8rem;letter-spacing:3px;color:var(--accent)}
+.lbox h2{margin:8px 0;font-size:1.2rem}
+.lbox h2:focus{outline:none}
+.lbox label{display:block;margin:12px 0 4px;font-weight:600}
+.lbox input{width:100%;font:inherit;color:var(--text);background:var(--panel2);border:1px solid #6e7b8b;border-radius:10px;padding:10px 12px;min-height:44px}
+.lbox input[aria-invalid="true"]{border-color:#ff7b72}
+.lbox form .primary{width:100%;margin-top:14px;min-height:48px}
+.lerr{color:#ff7b72;font-weight:600;min-height:1.2em;margin:10px 0 0}
+.lbox a{color:#79c0ff}
+html.hc .lbox,html.hc .lbox input{border-color:#fff}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media (max-width:900px){
   .layout{grid-template-columns:1fr;height:auto}
@@ -114,7 +128,32 @@ html.hc .box,html.hc button,html.hc select{border-color:#fff}
 }
 </style>
 </head>
-<body>
+<body class="locked">
+<section id="login" class="login" aria-labelledby="loginTitle">
+  <div class="lbox">
+    <p class="logo" aria-hidden="true">TIES</p>
+    <h2 id="loginTitle" tabindex="-1">כניסה למערכת TIES</h2>
+    <p class="muted">הגישה למסד המודיעין מחייבת הזדהות. כל נתוני האיום במערכת מדומים.</p>
+    <div class="tabs" role="group" aria-label="כניסה או הרשמה">
+      <button type="button" id="tabIn" class="act" aria-pressed="true">כניסה</button>
+      <button type="button" id="tabUp" aria-pressed="false">הרשמה</button>
+    </div>
+    <form id="loginForm" novalidate>
+      <div id="nameRow" hidden>
+        <label for="lgName">שם</label>
+        <input id="lgName" name="name" autocomplete="name">
+      </div>
+      <label for="lgEmail">אימייל (שם משתמש)</label>
+      <input id="lgEmail" name="email" type="email" autocomplete="username" dir="ltr" required>
+      <label for="lgPw">סיסמה</label>
+      <input id="lgPw" name="password" type="password" autocomplete="current-password" dir="ltr" required minlength="8" aria-describedby="pwHint">
+      <p id="pwHint" class="muted">לפחות 8 תווים.</p>
+      <p id="lgErr" class="lerr" role="alert"></p>
+      <button class="primary" id="lgSubmit" type="submit">כניסה</button>
+    </form>
+    <p class="muted"><a href="accessibility.html">הצהרת נגישות</a></p>
+  </div>
+</section>
 <a class="skip" href="#panel">דלג לתוכן הראשי</a>
 <header aria-label="סרגל עליון">
   <div class="brand"><h1>TIES</h1><span id="sub"></span></div>
@@ -130,6 +169,10 @@ html.hc .box,html.hc button,html.hc select{border-color:#fff}
     <button id="fsUp" class="pill" aria-label="הגדלת טקסט">א+</button>
     <button id="hc" class="pill" aria-pressed="false">ניגודיות גבוהה</button>
     <a class="pill" href="accessibility.html">הצהרת נגישות</a>
+  </div>
+  <div class="row" role="group" aria-label="משתמש מחובר">
+    <span id="who" class="pill"></span>
+    <button id="logout" class="pill">התנתקות</button>
   </div>
 </header>
 <nav class="steps" id="steps" aria-label="שלבי התהליך"></nav>
@@ -314,10 +357,13 @@ if(window.TIES_AREAS&&window.TIES_AREAS.khanYounis){
     mission:"המשימה: תנועה רגלית ממוצא ליעד במרכז חאן יונס. שכבת המפה אמיתית (OpenStreetMap); כל נתוני האיום מדומים."};
 }
 // הכנת איומים: pos במטרים → תא; איום ״בניין״ נקשר למזהה המבנה
-for(const a of Object.values(AREAS))for(const t of [...a.threats,a.live].filter(Boolean)){
-  if(t.pos)t.cell=[Math.floor(t.pos[0]/a.cell),Math.floor(t.pos[1]/a.cell)];
-  if(t.bld&&a.bid&&t.cell){const W=a.map[0].length;t.bid=a.bid[t.cell[1]*W+t.cell[0]]||0}
+function prepThreats(){
+  for(const a of Object.values(AREAS))for(const t of [...a.threats,a.live].filter(Boolean)){
+    if(t.pos)t.cell=[Math.floor(t.pos[0]/a.cell),Math.floor(t.pos[1]/a.cell)];
+    if(t.bld&&a.bid&&t.cell){const W=a.map[0].length;t.bid=a.bid[t.cell[1]*W+t.cell[0]]||0}
+  }
 }
+prepThreats();
 
 /* ============ מצב ושמירה מקומית (Offline-First) ============ */
 const LS="ties.mvp.v1";
@@ -523,15 +569,23 @@ function report(st){
   setTimeout(trySync,400);
 }
 function trySync(){
-  const P=S.persist;if(!P.online)return;
+  const P=S.persist;if(!P.online||trySync.busy)return;
   const pend=P.reports.filter(r=>!r.synced);if(!pend.length)return;
   const last=P.syncLog.length?P.syncLog[P.syncLog.length-1].ts:0;
-  const payload={d:"EUD-07",since:last,r:pend.map(r=>[r.ts,r.area||"",r.route,r.seg,r.st,r.th.join("|")])};
+  const payload={d:NEON.device,since:last,r:pend.map(r=>[r.ts,r.area||"",r.route,r.seg,r.st,r.th.join("|")])};
   const txt=JSON.stringify(payload);const bytes=new Blob([txt]).size;
-  pend.forEach(r=>r.synced=true);
-  P.syncLog.push({ts:Date.now(),n:pend.length,bytes,txt});if(P.syncLog.length>10)P.syncLog.shift();
-  save();renderHeader();if(S.tab==="debrief")renderPanel();
-  toast(`🔄 סנכרון Delta: ${pend.length} דיווחים · ${bytes} בייט בלבד`);
+  const done=where=>{
+    pend.forEach(r=>r.synced=true);
+    P.syncLog.push({ts:Date.now(),n:pend.length,bytes,txt});if(P.syncLog.length>10)P.syncLog.shift();
+    save();renderHeader();if(S.tab==="debrief")renderPanel();
+    toast(`🔄 סנכרון Delta: ${pend.length} דיווחים · ${bytes} בייט בלבד${where}`);
+  };
+  if(AUTH.src!=="db"){done("");return}
+  // דיווחים מסומנים כמסונכרנים רק אחרי שהמסד אישר – כישלון משאיר אותם בתור
+  trySync.busy=true;
+  pushReports(pend,last,bytes).then(()=>done(" · נשמרו במסד המודיעין"))
+    .catch(e=>{toast("הסנכרון למסד המודיעין נכשל – הדיווחים נשארו בתור וינסו שוב");console.warn("sync",e)})
+    .finally(()=>{trySync.busy=false});
 }
 function setOnline(v){S.persist.online=v;save();renderHeader();renderMap();if(v)trySync()}
 
@@ -541,6 +595,7 @@ function processDebrief(){
   const P=S.persist;const pend=P.reports.filter(r=>!r.proc);
   if(!pend.length){toast("אין דיווחים חדשים לעיבוד");return}
   P.before={ind:means(P.ind),src:means(P.src)};
+  const old={ind:clone(P.ind),src:clone(P.src)};
   const all=Object.values(AREAS).flatMap(a=>[...a.threats,a.live].filter(Boolean));
   for(const r of pend){
     const pos=r.st==="verified"||r.st==="contact",neg=r.st==="clean";
@@ -553,6 +608,8 @@ function processDebrief(){
     r.proc=true;
   }
   save();evaluate();render();toast(`עובדו ${pend.length} דיווחי שטח · משקלי האינדיקטורים והמקורות עודכנו`);
+  if(AUTH.src==="db")saveDebrief(old,pend).then(()=>say("תוצאות התחקיר נשמרו במסד המודיעין"))
+    .catch(e=>{toast("שמירת התחקיר במסד המודיעין נכשלה – העדכון נשמר מקומית");console.warn("debrief",e)});
 }
 function simulateNeighbors(){
   const bb=(A.threats.find(t=>t.indicator==="blue_barrel")||{id:"T8"}).id;
@@ -598,7 +655,8 @@ function renderHeader(){
   $("#areaSel").value=A.id;
   const sb=$("#satBtn");sb.style.display=A.vector?"":"none";sb.setAttribute("aria-pressed",String(satOn()));
   sb.innerHTML=`${ic("🛰")} תצ״א: ${!S.persist.online?"לא זמין (מנותק)":satFailed?"לא נטען – נסו שוב":satOn()?"מופעל":"כבוי"}`;
-  $("#attr").textContent=A.vector?"מפה: © OpenStreetMap contributors (ODbL)"+(satOn()?" · תצלום: © Esri, Maxar, Earthstar Geographics":"")+" · כל נתוני האיום מדומים":"";
+  $("#attr").textContent=(A.vector?"מפה: © OpenStreetMap contributors (ODbL)"+(satOn()?" · תצלום: © Esri, Maxar, Earthstar Geographics":"")+" · ":"")
+    +"כל נתוני האיום מדומים · מקור הנתונים: "+(AUTH.src==="db"?"מסד המודיעין":"נתוני דמה מובנים");
   updTimer();
 }
 function updTimer(){
@@ -909,9 +967,163 @@ $("#satBtn").onclick=()=>{
   if(satFailed){satFailed=false;renderMap._sat=false;S.persist.satOff=false;save();renderHeader();renderMap();say("מנסה לטעון תצלום אוויר שוב");return}
   S.persist.satOff=!S.persist.satOff;save();renderHeader();renderMap();say(satOn()?"תצלום אוויר מופעל":"תצלום אוויר כבוי");
 };
-applyView();
-setArea(S.persist.area);
-render();
+/* ============ הזדהות ומסד המודיעין (Neon Auth + Data API) ============ */
+// כתובות ציבוריות (לא סודות). אין בקוד סיסמאות או מפתחות: ההרשאה נקבעת לפי ההתחברות של המשתמש ו-RLS במסד.
+const NEON={
+  auth:"https://ep-calm-bar-bgmyzige.neonauth.c-9.eu-central-1.aws.neon.tech/neondb/auth",
+  api:"https://ep-calm-bar-bgmyzige.apirest.c-9.eu-central-1.aws.neon.tech/neondb/rest/v1",
+  device:"EUD-07"
+};
+const AUTH={user:null,jwt:null,exp:0,src:"builtin",ids:new Set()};
+const authFetch=(path,opt={})=>fetch(NEON.auth+path,Object.assign({credentials:"include"},opt));
+async function authPost(path,body){
+  const r=await authFetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body||{})});
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok)throw Object.assign(new Error((j&&j.message)||("HTTP "+r.status)),{code:j&&j.code,status:r.status});
+  return j;
+}
+const jwtExp=t=>{try{return JSON.parse(atob(t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).exp*1000}catch(e){return Date.now()+5*60000}};
+async function getJwt(){
+  if(AUTH.jwt&&Date.now()<AUTH.exp-60000)return AUTH.jwt;
+  const r=await authFetch("/token");if(!r.ok){AUTH.jwt=null;throw new Error("no-session")}
+  AUTH.jwt=(await r.json()).token;AUTH.exp=jwtExp(AUTH.jwt);return AUTH.jwt;
+}
+async function api(path,opt={}){
+  const h=Object.assign({Authorization:"Bearer "+await getJwt()},opt.body?{"Content-Type":"application/json"}:{},opt.headers||{});
+  const r=await fetch(NEON.api+path,Object.assign({},opt,{headers:h}));
+  const txt=await r.text();
+  if(!r.ok){let m="";try{m=JSON.parse(txt).message}catch(e){}throw new Error(m||("HTTP "+r.status))}
+  return txt?JSON.parse(txt):null;
+}
+const post=(path,rows,prefer="return=minimal")=>api(path,{method:"POST",headers:{Prefer:prefer},body:JSON.stringify(rows)});
+const patch=(path,obj)=>api(path,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify(obj)});
+
+// טעינת האיומים ומשקלי האמון מהמסד והמרתם למבנה שהמנוע מכיר
+async function loadIntel(){
+  const [th,rs,sr,st,ind]=await Promise.all(["threats","threat_reasons","threat_sources","source_types","indicators"].map(t=>api(`/${t}?select=*`)));
+  // גיל המידע נמדד ביחס לידיעה העדכנית ביותר במסד – כך תרחיש ההדגמה נשאר יציב גם שעות אחרי הטעינה
+  const ts=[...th.map(t=>Date.parse(t.observed_at)),...sr.map(s=>Date.parse(s.observed_at))];
+  const ref=Math.max(...ts);
+  const byId={};
+  for(const t of th){
+    const o={id:t.id,type:t.type_id,pos:[+t.pos_x_m,+t.pos_y_m],sev:t.severity,sources:[],reasons:[]};
+    if(t.indicator)o.indicator=t.indicator;else o.prob=+t.fixed_prob;
+    if(t.dup_of)o.dupOf=t.dup_of;
+    if(t.bound_to_building)o.bld=true;
+    if(t.is_live)o.live=true;
+    o.area=t.area_id;byId[t.id]=o;
+  }
+  for(const s of sr)if(byId[s.threat_id])byId[s.threat_id].sources.push({k:s.source_type,q:+s.quality,age:Math.max(0,Math.round((ref-Date.parse(s.observed_at))/60000))});
+  const ord={anomaly:0,pattern:1,terrain:2};
+  for(const r of rs.sort((a,b)=>ord[a.kind]-ord[b.kind]))if(byId[r.threat_id])byId[r.threat_id].reasons.push([r.kind,r.text_he]);
+  const num=id=>[id.replace(/\d+/g,""),+id.replace(/\D+/g,"")];
+  const list=Object.values(byId).sort((a,b)=>{const x=num(a.id),y=num(b.id);return x[0]<y[0]?-1:x[0]>y[0]?1:x[1]-y[1]});
+  for(const a of Object.values(AREAS)){
+    const mine=list.filter(t=>t.area===a.id);if(!mine.length)continue;
+    a.threats=mine.filter(t=>!t.live);a.live=mine.find(t=>t.live)||null;
+  }
+  for(const i of ind)S.persist.ind[i.code]={a:+i.alpha,b:+i.beta,label:i.label_he};
+  for(const s of st)S.persist.src[s.code]={a:+s.alpha,b:+s.beta,label:s.label_he};
+  AUTH.ids=new Set(th.map(t=>t.id));AUTH.src="db";
+  prepThreats();save();
+  return th.length;
+}
+async function pushReports(pend,last,bytes){
+  const b=await post("/sync_batches",{device_id:NEON.device,since:last?new Date(last).toISOString():null,report_count:pend.length,payload_bytes:bytes},"return=representation");
+  const bid=b[0].id;
+  await post("/field_reports?on_conflict=id",pend.map(r=>({id:r.id,device_id:NEON.device,area_id:r.area||A.id,route:/^[AB]$/.test(r.route)?r.route:null,
+    segment:r.seg,status:r.st,reported_at:new Date(r.ts).toISOString(),sync_batch_id:bid,is_neighbor:!!r.nb})),"return=minimal,resolution=ignore-duplicates");
+  const links=pend.flatMap(r=>r.th.filter(id=>AUTH.ids.has(id)).map(id=>({report_id:r.id,threat_id:id})));
+  if(links.length)await post("/report_threats?on_conflict=report_id,threat_id",links,"return=minimal,resolution=ignore-duplicates");
+}
+async function saveDebrief(old,pend){
+  const P=S.persist;
+  const d=await post("/debriefs",{reports_processed:pend.length},"return=representation");
+  const rows=[];
+  for(const [kind,target,table] of [["ind","indicator","indicators"],["src","source","source_types"]])
+    for(const code of Object.keys(P[kind])){
+      const o=old[kind][code],n=P[kind][code];if(!o||(o.a===n.a&&o.b===n.b))continue;
+      rows.push({debrief_id:d[0].id,target,code,alpha_before:o.a,beta_before:o.b,alpha_after:n.a,beta_after:n.b});
+      await patch(`/${table}?code=eq.${encodeURIComponent(code)}`,{alpha:n.a,beta:n.b,updated_at:new Date().toISOString()});
+    }
+  if(rows.length)await post("/trust_updates",rows);
+  const ids=pend.filter(r=>!r.nb&&r.synced).map(r=>r.id).filter(id=>/^[\w-]+$/.test(id));
+  if(ids.length)await patch(`/field_reports?id=in.(${ids.join(",")})`,{processed_at:new Date().toISOString(),debrief_id:d[0].id});
+}
+
+// ---- מסך הכניסה ----
+let lgMode="in";
+function setLgMode(m){
+  lgMode=m;const up=m==="up";
+  $("#tabIn").classList.toggle("act",!up);$("#tabIn").setAttribute("aria-pressed",String(!up));
+  $("#tabUp").classList.toggle("act",up);$("#tabUp").setAttribute("aria-pressed",String(up));
+  $("#nameRow").hidden=!up;$("#lgPw").autocomplete=up?"new-password":"current-password";
+  $("#lgSubmit").textContent=up?"הרשמה וכניסה":"כניסה";$("#loginTitle").textContent=up?"הרשמה ל-TIES":"כניסה למערכת TIES";
+  lgErr("");
+}
+function lgErr(msg,field){
+  $("#lgErr").textContent=msg;
+  for(const id of ["lgName","lgEmail","lgPw"])$("#"+id).removeAttribute("aria-invalid");
+  if(field){$("#"+field).setAttribute("aria-invalid","true");$("#"+field).focus()}
+}
+function showLogin(note){
+  document.body.classList.add("locked");$("#login").hidden=false;
+  if(note)lgErr(note);
+  $("#loginTitle").focus();
+}
+const AUTH_ERR={INVALID_EMAIL_OR_PASSWORD:"אימייל או סיסמה שגויים.",USER_ALREADY_EXISTS:"כבר קיים משתמש עם האימייל הזה – עברו ל״כניסה״.",
+  USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL:"כבר קיים משתמש עם האימייל הזה – עברו ל״כניסה״.",PASSWORD_TOO_SHORT:"הסיסמה קצרה מדי (לפחות 8 תווים).",
+  INVALID_EMAIL:"כתובת האימייל אינה תקינה.",TOO_MANY_REQUESTS:"יותר מדי ניסיונות – נסו שוב בעוד דקה."};
+$("#tabIn").onclick=()=>setLgMode("in");
+$("#tabUp").onclick=()=>setLgMode("up");
+$("#loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const name=$("#lgName").value.trim(),email=$("#lgEmail").value.trim(),pw=$("#lgPw").value;
+  if(lgMode==="up"&&!name)return lgErr("נא למלא שם.","lgName");
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return lgErr("נא למלא כתובת אימייל תקינה.","lgEmail");
+  if(pw.length<8)return lgErr("הסיסמה צריכה להכיל לפחות 8 תווים.","lgPw");
+  const btn=$("#lgSubmit"),label=btn.textContent;btn.disabled=true;btn.textContent="מתחבר…";lgErr("");
+  try{
+    const j=lgMode==="up"?await authPost("/sign-up/email",{name,email,password:pw}):await authPost("/sign-in/email",{email,password:pw});
+    $("#lgPw").value="";
+    await onSignedIn(j.user);
+  }catch(err){
+    lgErr(err instanceof TypeError?"אין חיבור לשרת ההזדהות – בדקו את חיבור הרשת ונסו שוב.":(AUTH_ERR[err.code]||"הכניסה נכשלה: "+err.message),
+      err.code==="INVALID_EMAIL_OR_PASSWORD"?"lgPw":null);
+  }finally{btn.disabled=false;btn.textContent=label}
+});
+async function onSignedIn(user){
+  AUTH.user=user;
+  $("#who").textContent="מחובר/ת: "+(user.name||user.email);
+  let msg;
+  try{const n=await loadIntel();msg=`נטענו ${n} אינדיקציות ממסד המודיעין`}
+  catch(e){AUTH.src="builtin";msg="לא ניתן לטעון ממסד המודיעין – מוצגים נתוני הדמה המובנים";console.warn("intel",e)}
+  setArea(A.id);
+  document.body.classList.remove("locked");$("#login").hidden=true;
+  render();$("#panel").focus();
+  toast(`שלום ${user.name||user.email} · ${msg}`);
+  trySync();
+}
+$("#logout").onclick=async()=>{
+  try{await authPost("/sign-out")}catch(e){}
+  AUTH.user=null;AUTH.jwt=null;location.reload();
+};
+
+async function boot(){
+  applyView();
+  setArea(S.persist.area);
+  render();
+  if(location.protocol==="file:"){
+    $("#lgSubmit").disabled=true;
+    showLogin("ההתחברות לא פועלת כשהקובץ נפתח ישירות מהמחשב. פתחו את האתר: bvidomlanski-crypto.github.io/TIES");return;
+  }
+  try{
+    const r=await authFetch("/get-session");const j=r.ok?await r.json():null;
+    if(j&&j.user){await onSignedIn(j.user);return}
+  }catch(e){showLogin("אין חיבור לשרת ההזדהות – בדקו את חיבור הרשת ורעננו את הדף.");return}
+  showLogin();
+}
+boot();
 </script>
 </body>
 </html>
