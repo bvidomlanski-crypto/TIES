@@ -8,9 +8,10 @@ TIES (Tactical Intelligence Explainability System) – a semester MVP prototype.
 Repo: https://github.com/bvidomlanski-crypto/TIES (public). Work on `dev`, merge to `main` when stable.
 
 ## Run
-Open `index.html` directly from disk. No build, no server, no npm, no CDN – keep it that way (offline-first is a product requirement). Real-map data is loaded with a plain `<script src="data/khan-younis.js">` (works on `file://`, no fetch).
-- The satellite background (Esri World Imagery XYZ tiles as SVG `<image>`) is the only network use. It's **on by default** in vector areas (`satOn()`; the user can turn it off with the "🛰 תצ״א" button on the map → `S.persist.satOff`), hidden when the simulated network is offline, and `watchTiles()` shows a message if all tiles fail to load. Default area for new users is `khan`.
+No build, no npm, no CDN – keep it that way (plain `fetch`, no SDKs). **Login is required** (user's decision: open sign-up, all users equal, network always needed), so the page must be served over http(s): the live site, or `preview_start` "ties" (localhost:8765). Opened from `file://` the login screen explains this and stays disabled (credentialed CORS can't work from `file://`). Real-map data is loaded with a plain `<script src="data/khan-younis.js">`.
+- The satellite background (Esri World Imagery XYZ tiles as SVG `<image>`) is the other network use. It's **on by default** in vector areas (`satOn()`; the user can turn it off with the "🛰 תצ״א" button on the map → `S.persist.satOff`), hidden when the simulated network is offline, and `watchTiles()` shows a message if all tiles fail to load. Default area for new users is `khan`.
 - Live site: https://bvidomlanski-crypto.github.io/TIES/ (GitHub Pages from `main`, root) – every merge into `main` redeploys it.
+- Railway copy: https://web-production-15389af6.up.railway.app (Railway project `TIES`, service `web`, static site served by Railpack). It is uploaded from the local folder, not from GitHub – redeploy with `railway up --service web --detach` and wait for `SUCCESS` in `railway deployment list --service web --json`. `.railwayignore` keeps `db/*.local.txt` and `.claude/` out of the upload. The Railway address is a trusted domain in Neon Auth (dev branch); a new domain must be added there too, or sign-in fails with `INVALID_ORIGIN`.
 - Claude's browser preview loads pages as `data:` URLs, so relative scripts don't load there – use `.claude/launch.json` (local static server, not committed) and `preview_start`.
 
 ## Structure
@@ -25,6 +26,14 @@ Everything is in `index.html` (inline CSS + JS), sectioned by `/* ==== ... ==== 
 - **Feedback & sync** – `buildSegs()`, `report()`, `trySync()` (Delta payload = unsynced reports only), `setOnline()`.
 - **Debrief** – `processDebrief()` Bayesian update, `simulateNeighbors()`.
 - **Render** – `renderMap()` draws cells as rects (schematic) or OSM polygons/polylines (vector areas); sizes scale with `U()`. `missionHTML()` switches on `S.stage`: `plan → pending → approved → moving → arrived`. Delegated `data-act` click handler.
+
+## Login and intelligence database (Neon)
+- Neon project `shiny-dust-13991296` (org `org-patient-credit-59985121`, owner GitHub bvidomlanski-crypto), branch **`dev`** = `br-polished-math-bg2plkyn`. Production branch `br-wild-mode-bgb3flr6` is still empty. The Claude Neon connector reaches this org via an invite to the user's university account.
+- **Neon Auth** (Managed Better Auth, email+password, sign-up open) and **Data API** (PostgREST, exposes schema `ties` only, CORS: github.io + localhost:8765). URLs are in `NEON` in `index.html` – public values, no secrets. Nothing is granted to `anonymous`.
+- `index.html` section `/* ==== הזדהות ומסד המודיעין ==== */`: `authPost()` (`/sign-in/email`, `/sign-up/email`, `/sign-out`, cookie via `credentials:"include"`), `getJwt()` (`GET /token` → JWT, cached until ~1 min before `exp`), `api()` (Data API with `Authorization: Bearer`). `boot()` checks `/get-session`, else `showLogin()`; `body.locked` hides the app.
+- `loadIntel()` replaces `AREAS[*].threats/live` and `S.persist.ind/src` with DB rows (`AUTH.src="db"`). Source ages are measured relative to the newest observation in the DB, so the demo stays stable over time. If loading fails, the built-in mock threats are used (`AUTH.src="builtin"`) – the user wants them kept in the code.
+- `trySync()` → `pushReports()` (`sync_batches`, `field_reports` with `reported_by` = auth.uid(), `report_threats`); reports are marked synced only after the DB accepts them. `processDebrief()` → `saveDebrief()` (`debriefs`, `trust_updates`, PATCH α/β in `indicators`/`source_types`, mark reports processed).
+- SQL in `db/`, run in order: `schema.sql` → `seed_mock_threats.sql` → `002_auth_rls.sql` (grants + RLS). The Data API caches the schema: after DDL, refresh it (`update_data_api` / Console). A test user for the dev branch is in `db/test-user.local.txt` (gitignored – never commit or print it).
 
 ## Data file
 `data/khan-younis.js` is generated from OpenStreetMap (ODbL – keep the attribution). bbox S,W,N,E = 31.3416,34.2982,31.3474,34.3088 (~1008×641 m). Coordinates are local meters (x east, y south from the NW corner, equirectangular around the bbox centre). To regenerate: Overpass query `way["building"](bbox); way["highway"](bbox); out geom;` then convert to the same compact format (`buildings:[[x,y,...]]`, `roads:[{c:highway,n:name,p:[x,y,...]}]`). Changing the bbox/data moves the grid – re-check `KHAN_THREATS` positions and the default origin/dest.
@@ -48,8 +57,9 @@ Keep these when adding or changing UI:
 
 ## Expected demo numbers (sanity check after engine changes)
 3 rifles, no engineering:
-- Schematic: A (main street) ≈ 56% / 4 min → **recommended**; B (courtyards + jump house) ≈ 85% / 9 min. With engineering: B ≈ 42% / 13 min → recommended. Filter shows 9 of 16.
-- Khan Younis: A (Al-Bahr → Jamal Abd al-Nasser → Al-Sonya) ≈ 56% / 5 min → **recommended**; B (alleys + jump house K1) ≈ 90% / 11 min. With engineering: B ≈ 47% / 15 min (A still recommended on time). Filter shows 8 of 16. Planning ≈ 0.1 s.
+- Schematic: A (main street) ≈ 56% / 4 min → **recommended**; B (courtyards + jump house) ≈ 85% / 9 min. With engineering: B ≈ 42% / 13 min → recommended. Filter shows 9 of 16 (9 of 14 with DB data – the empty noise items T12/T16 are not in the DB).
+- Khan Younis: A (Al-Bahr → Jamal Abd al-Nasser → Al-Sonya) ≈ 56% / 5 min → **recommended**; B (alleys + jump house K1) ≈ 90% / 11 min. With engineering: B ≈ 47% / 15 min (A still recommended on time). Filter shows 8 of 16 (8 of 14 with DB data). Planning ≈ 0.1 s.
+These hold with the seed trust weights; every debrief on the DB changes the weights (by design), which shifts the numbers.
 
 ## Verify
-Start the preview server, open the page, and drive it via JS: `setArea('khan'); render();` then click `[data-act=plan]`, `[data-act=approve]`, inspect `S.rec`, `S.routes`, `S.filt`; run `choose` → 3× `fb` → debrief `process`. Check for console errors and that the schematic numbers above are unchanged.
+Start the preview server, open the page, sign in with the test user (the page can read `db/test-user.local.txt` from the local server; don't echo it), check `AUTH.src==="db"`, then drive it via JS: `setArea('khan'); render();` then click `[data-act=plan]`, `[data-act=approve]`, inspect `S.rec`, `S.routes`, `S.filt`; run `choose` → 3× `fb` → debrief `process`. Check for console errors and that the schematic numbers above are unchanged. Confirm the rows in `ties.field_reports` / `trust_updates` on the dev branch (`run_sql`).
